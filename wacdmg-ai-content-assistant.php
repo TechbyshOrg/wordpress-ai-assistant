@@ -6,7 +6,7 @@
  * Version: 2.2.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * WC tested up to: 11.1
+ * WC tested up to: 11.3
  * Author: Techbysh
  * Author URI: https://techbysh.com
  * License: GPLv2 or later
