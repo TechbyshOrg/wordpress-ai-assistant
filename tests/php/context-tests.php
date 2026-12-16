@@ -542,7 +542,9 @@ t_ok( 200 === $r['status'] && false === strpos( $prompt, 'x</data>' ) && false =
 delete_option( 'wacdmg_usage' );
 $api = new WACDMG_Admin_API();
 $log = new ReflectionMethod( 'WACDMG_Admin_API', 'wacdmg_log_usage' );
-$log->setAccessible( true );
+if ( PHP_VERSION_ID < 80100 ) { // Needed before PHP 8.1; deprecated in 8.5.
+	$log->setAccessible( true );
+}
 $log->invoke( $api, 'image' );
 $u = get_option( 'wacdmg_usage' );
 t_ok( 1 === (int) ( $u['by_type']['image'] ?? 0 ) && empty( $u['tokens'] ), 'image requests are counted but not added to token totals', t_json( $u ) );

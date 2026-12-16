@@ -941,7 +941,9 @@ t_ok( 200 === $r['status'], 'after a timeout the next request succeeds (no lock 
 
 // PHP's own limit is raised only when it is set and too low; never lowered.
 $api_reflect = new ReflectionMethod( 'WACDMG_Admin_API', 'wacdmg_text_request_timeout' );
-$api_reflect->setAccessible( true );
+if ( PHP_VERSION_ID < 80100 ) { // Needed before PHP 8.1; deprecated in 8.5.
+	$api_reflect->setAccessible( true );
+}
 set_time_limit( 0 );
 $api_reflect->invoke( $api, 'chatgpt', 'gpt-5.4-mini' );
 $unlimited = ini_get( 'max_execution_time' );

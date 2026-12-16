@@ -252,6 +252,18 @@ function wacdmg_fixture_global_attribute( $slug ) {
 	if ( ! taxonomy_exists( $tax ) ) {
 		register_taxonomy( $tax, array( 'product', 'product_variation' ), array( 'hierarchical' => false, 'label' => ucfirst( $slug ) ) );
 	}
+	// WooCommerce fills $wc_product_attributes once, on init, from the attributes that existed then.
+	// An attribute created later in this request (always the case on a fresh site) must be added here,
+	// or taxonomy_is_product_attribute() is false and wc_attribute_label() returns "pa_size", not "Size".
+	global $wc_product_attributes;
+	if ( ! isset( $wc_product_attributes[ $tax ] ) ) {
+		foreach ( wc_get_attribute_taxonomies() as $row ) {
+			if ( $row->attribute_name === $slug ) {
+				$wc_product_attributes[ $tax ] = $row;
+				break;
+			}
+		}
+	}
 	return $tax;
 }
 
@@ -282,7 +294,9 @@ function wacdmg_fixture_thumbnail( $key, $rgb ) {
 	ob_start();
 	imagepng( $img );
 	$png = ob_get_clean();
-	imagedestroy( $img );
+	if ( PHP_VERSION_ID < 80000 ) { // A no-op since PHP 8.0 and deprecated in 8.5.
+		imagedestroy( $img );
+	}
 	$up = wp_upload_bits( 'wacdmg-fixture-' . $key . '.png', null, $png );
 	if ( ! empty( $up['error'] ) ) {
 		return 0;
