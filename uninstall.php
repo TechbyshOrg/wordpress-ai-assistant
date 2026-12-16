@@ -32,9 +32,17 @@ function wacdmg_uninstall_site() {
     } else {
         delete_option( 'wacdmg_ai_creds' );
         delete_option( 'wacdmg_templates' );
+        delete_option( 'wacdmg_writing_preferences' );
+        delete_option( 'wacdmg_contributor_notice' );
     }
 
     delete_option( 'wacdmg_usage' );
+    delete_option( 'wacdmg_connection_status' );
+    delete_option( 'wacdmg_setup_dismissed' );
+    // Content Overview results are a cache: always removed.
+    delete_option( 'wacdmg_content_insights' );
+    delete_option( 'wacdmg_content_insights_stale' );
+    delete_transient( 'wacdmg_content_insights_lock' );
 
     // Cancel queued background jobs.
     if ( function_exists( 'as_unschedule_all_actions' ) ) {

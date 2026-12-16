@@ -148,6 +148,10 @@ class WACDMG_Image_AI {
         if ( ! $attachment_id || ! wp_attachment_is_image( $attachment_id ) ) {
             return new WP_Error( 'wacdmg_not_image', __( 'Choose an image from the Media Library first. AI alt text needs to see the image itself.', 'wacdmg-ai-content-assistant' ) );
         }
+        // wp_tempnam() is an admin include, not loaded for REST requests (WP-CLI loads it, which hid this).
+        if ( ! function_exists( 'wp_tempnam' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
 
         $bytes = '';
         $tmp   = '';
@@ -257,41 +261,5 @@ class WACDMG_Image_AI {
             'mime' => 'image/jpeg',
             'data' => base64_encode( $bytes ),
         );
-    }
-
-    /**
-     * Get all AI-generated images from the Media Library.
-     *
-     * @param int $limit Max number of images to return.
-     * @return array Array of attachment data.
-     */
-    public function wacdmg_get_ai_images( $limit = 20 ) {
-        $args = array(
-            'post_type'      => 'attachment',
-            'post_mime_type' => 'image',
-            'post_status'    => 'inherit',
-            'posts_per_page' => $limit,
-            'meta_key'       => '_wacdmg_ai_generated',
-            'meta_value'     => '1',
-            'orderby'        => 'date',
-            'order'          => 'DESC',
-        );
-
-        $attachments = get_posts( $args );
-        $result      = array();
-
-        foreach ( $attachments as $attachment ) {
-            $result[] = array(
-                'id'         => $attachment->ID,
-                'url'        => wp_get_attachment_url( $attachment->ID ),
-                'thumbnail'  => wp_get_attachment_image_url( $attachment->ID, 'medium' ),
-                'title'      => $attachment->post_title,
-                'alt'        => get_post_meta( $attachment->ID, '_wp_attachment_image_alt', true ),
-                'source_url' => get_post_meta( $attachment->ID, '_wacdmg_ai_source_url', true ),
-                'date'       => $attachment->post_date,
-            );
-        }
-
-        return $result;
     }
 }

@@ -4,7 +4,7 @@ Tags: ai, product description, meta description, alt text, chatgpt
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,11 +18,11 @@ There is no subscription and no Pro version. You pay your AI provider directly, 
 
 = How it works =
 
-1. Add an API key from the AI provider you prefer, then click **Test Connection**.
+1. Add an API key from the AI provider you prefer, then click **Save & Test Connection**.
 2. Open a product, post, page, category, or image and click the AI button for the field you want to fill.
-3. Review the result, edit it if you like, then insert it and save.
+3. Review the result, edit it if you like, then choose to replace or add it, and save.
 
-Most results appear in a preview or in the field first, so you can edit them before saving. The plugin never publishes posts on its own.
+Results appear in a preview first. Your content, terms, and SEO meta change only when you click an apply button. The one exception is the optional auto SEO meta setting (off by default): when you turn it on, SEO meta is written automatically for newly published items that have none. The plugin never publishes posts on its own.
 
 = Key features =
 
@@ -123,7 +123,7 @@ The model list loads live from your provider, so you can pick new models as soon
 
 = Privacy and your data =
 
-* Content is sent to the AI provider you choose, and only when you generate something.
+* Content is sent to the AI provider you choose, and only when you generate something (or, if you turn it on, when auto SEO meta runs after publishing).
 * API keys are stored in your WordPress database and sent only to that provider. They are not sent to us.
 * Usage statistics stay on your site.
 * Deleting the plugin removes saved API keys and the usage log. Settings and custom templates are removed too, unless you choose to keep them.
@@ -135,7 +135,9 @@ The model list loads live from your provider, so you can pick new models as soon
 
 = External services =
 
-This plugin sends prompts and related content you choose to generate (such as a product title or excerpt) to the AI provider you configure. Requests happen only when you generate content, test a connection, or fetch models. No customer checkout data is sent.
+This plugin sends prompts and the content you work on to the AI provider you configure. Requests happen only when you generate content, test a connection or fetch the model list, and, if you turn on auto SEO meta, once when a post or product is published.
+
+For product text, the request contains the product's name, type, categories, tags, brand, visible attributes, variation options, weight and dimensions, and its current description, plus your writing preferences and instructions. For alt text and captions, the selected image is sent. By default, the product details the plugin adds leave out prices, SKUs, stock, purchase notes, hidden attributes, private custom fields and customer or order data. Text you send yourself, such as the description or your instructions, is sent as written, and developers can change the product details with the `wacdmg_product_context` filter.
 
 1. **OpenAI API** (https://api.openai.com) — ChatGPT text and GPT Image images. Privacy: https://openai.com/policies/privacy-policy
 2. **Groq API** (https://api.groq.com) — Fast text generation. Privacy: https://groq.com/privacy-policy
@@ -152,14 +154,17 @@ API keys remain in your WordPress database and are not shared with Techbysh.
 
 * **DOMPurify** 3.4.17 (https://github.com/cure53/DOMPurify), used to sanitize AI-generated HTML. Licensed under MPL-2.0 or Apache-2.0. Bundled as assets/js/lib/purify.min.js (license in assets/js/lib/DOMPurify-LICENSE) and inside the compiled admin scripts.
 
+= Source code =
+
+The admin scripts in assets/js/app.js and assets/js/block-enhancer.js are compiled. Their human-readable source (the app/ and block-app/ folders) is on [GitHub](https://github.com/TechbyshOrg/wordpress-ai-assistant). To build them, run `npm install` and `npm run build` in each folder.
+
 == Installation ==
 
 1. In WordPress, go to **Plugins → Add New Plugin**, search for "AI Product Descriptions & SEO Meta", then click **Install Now** and **Activate**. Or upload the plugin zip under **Plugins → Add New Plugin → Upload Plugin**.
-2. Open **AI Assistant → Settings** in the admin menu, or click **Settings** under the plugin name on the Plugins screen.
-3. On the **AI Provider** tab, choose a provider, paste your API key, and click **Test Connection**.
-4. Choose a model and click **Save Settings**.
-5. Optional: set the image provider (**Image Generation** tab), your SEO plugin and auto SEO meta (**SEO Integration** tab), and a daily limit (**Usage & Limits** tab).
-6. Open any product, post, page, or image and start generating.
+2. Open **AI Assistant → Overview** in the admin menu. Until a provider is connected, the Overview shows a short setup: choose a provider, paste your API key (the link next to the field opens the provider's key page), and choose a model. You can skip the setup and come back to it later.
+3. Click **Save & test connection**. The plugin sends one short test request to your provider and saves the provider, model, and key only if the test succeeds. If the test fails, the error says why (for example an invalid key, no credit, or a retired model) and your previous settings stay as they were.
+4. Optional: under **AI Assistant → Settings**, set your default tone and output language (**Writing Preferences**), the image provider (**Image Generation**), your SEO plugin and auto SEO meta (**SEO Integration**), and a daily limit (**Usage & Limits**), then click **Save changes**.
+5. Open any product, post, page, or image and choose **Write with AI**.
 
 WooCommerce is optional. Product features appear only when WooCommerce is active.
 
@@ -187,7 +192,7 @@ No. SEO meta, alt text, blog writing, templates, and the image generator work on
 
 = How do I generate product descriptions in bulk? =
 
-Go to **Products → All products**, select up to 20 products, and choose **AI fill empty content** from the Bulk actions menu. The plugin writes suggestions for empty fields. Review them, keep the checkboxes you want, and click **Apply** or **Apply all reviewed**.
+Go to **Products → All products**, select up to 20 products, and choose **AI fill empty content** from the Bulk actions menu. If you select more than 20, Bulk Fill tells you how many were not loaded so you can run them as a second batch. Choose which empty fields to fill, then click **Generate for N products**. You can stop the run at any time and retry products that failed. Open each product to review and edit its suggestions, keep the checkboxes you want, and click **Apply selected**. Before writing, each field is checked again: a field that was changed since Bulk Fill loaded it is skipped and reported, not overwritten.
 
 = Will it overwrite my existing descriptions or SEO meta? =
 
@@ -197,9 +202,11 @@ No. Bulk Fill only fills empty fields. A short existing description is expanded 
 
 Yoast SEO, Rank Math, All in One SEO (AIOSEO), and SEOPress. The plugin detects the active one, or you can choose it under **AI Assistant → Settings → SEO Integration**. Without an SEO plugin, the meta is saved to custom fields but not printed on your pages.
 
+Category and tag SEO meta is saved for Yoast SEO, Rank Math, and SEOPress. The free version of All in One SEO does not store SEO meta for categories, so the plugin tells you instead of saving it.
+
 = Can it write image alt text? =
 
-Yes. It sends the image to a vision-capable AI model and writes alt text or a caption based on what is in the picture, in your site language. Use it in the Media Library or on an Image block. Your selected model must support images.
+Yes. It sends the image to a vision-capable AI model and writes alt text or a caption based on what is in the picture, in your site language. Use it in the Media Library or on an Image block. You see the suggestion first and can edit it; the existing alt text changes only when you click to use it. Your selected model must support images.
 
 = Does it work with the block editor, classic editor, Elementor, ACF, and Meta Box? =
 
@@ -207,7 +214,7 @@ Yes. The block editor gets AI panels and AI writing on nine common text blocks. 
 
 = Can it write in other languages? Does it work with WPML or Polylang? =
 
-Yes. You can choose the language when you generate, and alt text uses your site language. With WPML or Polylang, you can copy generated text onto an existing translation of the post. Create the translation first, and review machine-written text before you publish.
+Yes. You can choose the language when you generate. By default the plugin writes in the language of the item you are editing when WPML or Polylang knows it, otherwise in your site language; you can set a fixed default language under **Settings → Writing Preferences**. The language of your admin screens is not used for generated text. When translating, HTML tags, links, shortcodes, and placeholders such as `{name}` or `%s` are kept out of the text sent for translation and put back afterwards. If the translation comes back with broken or missing formatting, it is rejected and your content is left unchanged. Text inside attributes (such as image alt text in the HTML) is not translated. With WPML or Polylang, you can translate the description for a chosen language, review it, and save it to the existing translation of the post. Only the description of the translation is replaced. Create the translation first, and review machine-written text before you publish.
 
 = Will it slow down my website? =
 
@@ -215,11 +222,13 @@ No. The plugin loads nothing on the public side of your site. It only runs in th
 
 = Where are my API keys stored, and what data is sent? =
 
-API keys are stored in your WordPress database and sent only to the provider you selected. When you generate, the plugin sends the text or image you are working on to that provider. Nothing is sent to us, and no customer or order data is sent.
+API keys are stored in your WordPress database and sent only to the provider you selected. When you generate, the plugin sends the text or image you are working on, and for products their public details (name, categories, tags, brand, visible attributes, weight and dimensions, description), to that provider. By default, the plugin does not add prices, SKUs, stock, private fields, or customer or order data; text you write yourself is sent as written. Nothing is sent to us, except the optional deactivation survey answers you choose to submit (see External services).
 
 = How do I control costs and who can use it? =
 
-Set a daily generation limit for the whole site under **Settings → Usage & Limits**, and check the **Usage Log** page. Users who can edit posts or products can generate content. Only administrators can change API keys, providers, and limits.
+Set a daily generation limit for the whole site under **Settings → Usage & Limits**, and check the **Usage Log** page. Administrators, Editors, Authors, and Shop Managers can generate content for items they are allowed to edit. Contributors cannot use AI generation unless an administrator turns on **Allow Contributors to use AI** under **Settings → Usage & Limits**; they can then generate only for items they are allowed to edit. Subscribers never can. Only administrators can change API keys, providers, limits, and this setting.
+
+Developers and role editor plugins can still grant or deny the `wacdmg_generate_ai` capability to any role or user (an explicit grant or denial always wins over the setting), or use the `wacdmg_user_can_generate` filter. For example, `add_filter( 'wacdmg_user_can_generate', function ( $can, $user ) { return $can || in_array( 'contributor', (array) $user->roles, true ); }, 10, 2 );` gives Contributors access again.
 
 = What happens when I delete the plugin? =
 
@@ -227,7 +236,11 @@ Saved API keys and the usage log are always removed, and queued background jobs 
 
 = What should I do if generation fails? =
 
-Read the error message: it usually comes from your provider (invalid key, no credit, or a retired model). Click **Test Connection** in Settings, check your provider account has billing set up, and choose another model if yours was retired.
+Read the error message. It says whether the key was rejected, the account has no credit, the provider is limiting requests, the model is unavailable, or the provider did not respond. Administrators get a link to Settings. There, click **Save & test connection** to check the setup, make sure your provider account has billing set up, and choose another model if yours was retired.
+
+= Generation is slow or stops with a timeout. What can I do? =
+
+The plugin waits up to 2 minutes for a text answer. Models that reason before answering can take longer than that, especially free models at busy times. Try again, or choose a faster model in Settings. If the error says your web server stopped waiting, your hosting has a shorter time limit for requests than the AI model needs: ask your host to allow at least 2 minutes. A request that timed out may still be counted by your AI provider. Developers can change the wait with the `wacdmg_request_timeout` filter (5 to 600 seconds). Image generation keeps its own limits.
 
 == Screenshots ==
 
@@ -240,6 +253,36 @@ Read the error message: it usually comes from your provider (invalid key, no cre
 7. Usage Log: track AI generations by type and by day, stored on your own site.
 
 == Changelog ==
+
+= 2.2.0 =
+* New: Overview page. First-time users get a short setup (provider, API key, model, Save & test connection) that can be skipped; once connected it shows the plugin status. Opening it makes no AI requests.
+* New: Product-aware writing. Product text is written from the product's own details: name, type, categories, tags, brand, visible attributes, variation options, weight and dimensions, and the current description, including unsaved changes in the editor. By default, prices, SKUs, stock, purchase notes, customer and order data, hidden attributes and private custom fields are left out (developers can change this with the `wacdmg_product_context` filter).
+* New: The AI is told to use only the facts it is given. Products with few details get short, general text, and suggestions that mention unsupported claims (for example a warranty, a certification or free shipping) are flagged for review. Always review suggestions before applying them.
+* New: Variation descriptions use that variation's own options plus the product's shared details.
+* New: Writing Preferences: tone, output language, description length, audience, store or brand name, brand voice, words to avoid and extra instructions, with Reset to defaults and a list of what is sent to your provider.
+* New: Template variables such as {{product_name}}, {{categories}}, {{attributes}}, {{brand}}, {{tone}} and {{language}}, with an Insert variable menu, warnings for unknown variables, and a preview from a sample product without an AI request. Old [PRODUCT_NAME], [TITLE], [CONTENT] and [KEYWORDS] placeholders keep working.
+* New: Content Overview (WooCommerce): counts of products missing a description, short description or SEO meta, and of product images without alt text, with links to those products and to Bulk Fill. Counts are calculated only when you ask, without AI requests, and an interrupted check can be continued.
+* New: The Usage Log shows input and output tokens when your provider reports them. Nothing is estimated, and prompts and generated text are not stored.
+* New: "Save & test connection" saves provider settings only when the test succeeds, so a failed test never replaces a working setup. Removing a saved API key is a separate, confirmed action.
+* Change: Every AI result is shown for review first. Descriptions, terms, attributes, SEO meta, alt text and captions change only when you click Insert, Add below or Replace. Replacing filled text asks for confirmation and warns when the field changed after the suggestion was requested. The optional auto SEO meta on publish (off by default) still writes SEO meta to newly published items that have none, without a review step.
+* Change: One "Write with AI" control in each editor, with tone, language and optional instructions before anything is generated.
+* Change: Simpler menu: Overview, Bulk Fill (only with WooCommerce), Templates and Settings. Image Generator and Usage Log are linked from Overview and Settings, and their old addresses still work.
+* Change: Bulk Fill shows each product's suggestions to review and edit, with progress, Stop remaining and Retry. Fields that changed while you reviewed are skipped and reported.
+* Change: SEO title, meta description and focus keyword are generated in one request instead of three, and are saved only when you click "Apply to SEO plugin".
+* Change: Templates are grouped by type, can be searched, previewed and duplicated, and edited built-in templates can be restored.
+* Change: Output language order: the language you choose, the item's language (WPML or Polylang), the site language, then English.
+* Change: Clear error messages for rejected keys, no credit, rate limits, timeouts, unavailable models and provider outages, with the provider's own message under "Technical details". API keys are removed from error messages.
+* Change: The plugin waits up to 2 minutes (was 1 minute) for a text answer from the AI provider, because models that reason before answering can be slow. A timeout says how long it waited and what to try, and a web server or proxy that stops waiting sooner gets its own explanation. Developers can change the wait with the `wacdmg_request_timeout` filter. Image generation timeouts are unchanged.
+* Change: AI generation requires the new `wacdmg_generate_ai` capability, given to Administrators, Editors, Authors and Shop Managers. Contributors no longer have access by default; administrators can allow it with the new "Allow Contributors to use AI" setting (Settings → Usage & Limits). Sites that have Contributors see a one-time notice about this after updating.
+* Change: New admin design that follows your admin colour scheme and works on small screens, in right-to-left languages, with the keyboard and with screen readers. All interface text can be translated.
+* Change: The optional deactivation survey may ask one short follow-up question. "Skip & Deactivate" is always available.
+* Removed: Statements about providers' free usage. Pricing is set by each provider.
+* Fix: Translation keeps HTML, links, shortcodes and placeholders, and "Save to translation" saves the translated text.
+* Fix: AI buttons on variation descriptions and in Elementor work on the field you clicked.
+* Fix: New categories and brands are ticked in the classic editor and saved with the product.
+* Fix: Alt text and caption generation failed on some sites.
+* Fix: "AI fill empty content" in the Products list now opens Bulk Fill with the selected products.
+* Fix: Clearer errors when the provider refuses a request, stops at the output limit, or returns only reasoning text.
 
 = 2.1.1 =
 * Fix: Image generation works again (GPT Image and FLUX.2).
@@ -285,6 +328,9 @@ Read the error message: it usually comes from your provider (invalid key, no cre
 * First stable release. Ensured OpenAI API key integration.
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Contributors can no longer use AI by default; turn on "Allow Contributors to use AI" under Settings → Usage & Limits to restore it. AI results are reviewed before they change content, except the optional auto SEO on publish, which fills empty SEO meta. Settings, keys and templates are kept.
 
 = 2.1.1 =
 Important fixes: image generation works again after OpenAI retired DALL-E 3, alt text is written from the actual image, AI-generated HTML is sanitized, Bulk Fill no longer replaces existing descriptions, and outdated AI models are updated. Review Settings → Image Generation after updating.

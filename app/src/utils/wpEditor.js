@@ -116,17 +116,28 @@ export function readWpEditorContent(editorId, format = 'html') {
  * Write HTML/text into a wp_editor field so TinyMCE, the textarea WordPress
  * posts on save, and Gutenberg (when present) stay in sync.
  *
- * The value is AI output, so it is sanitized before it reaches the editor.
+ * The value is AI output, so it is sanitized before it reaches the editor, unless the caller
+ * already prepared it (options.prepared: sanitizeAiHtml, sanitizeTranslation, or an addition
+ * joined to content that is already in the editor).
  */
-export function writeWpEditorContent(editorId, content) {
-    const value = sanitizeAiHtml(content);
+export function writeWpEditorContent(editorId, content, options = {}) {
+    const value = options.prepared ? String(content == null ? '' : content) : sanitizeAiHtml(content);
     const textarea = document.getElementById(editorId);
     const editor = getTinyMCEEditor(editorId);
     let written = false;
 
     if (editor) {
         try {
-            editor.setContent(value, { format: 'html' });
+            // transact() records the content before and after as undo levels, so Ctrl+Z restores
+            // what was there before the AI text.
+            if (editor.undoManager && typeof editor.undoManager.transact === 'function') {
+                editor.undoManager.transact(() => editor.setContent(value, { format: 'html' }));
+            } else {
+                if (editor.undoManager && typeof editor.undoManager.add === 'function') {
+                    editor.undoManager.add();
+                }
+                editor.setContent(value, { format: 'html' });
+            }
             if (typeof editor.fire === 'function') {
                 editor.fire('SetContent');
                 editor.fire('change');
@@ -156,6 +167,23 @@ export function writeWpEditorContent(editorId, content) {
     }
 
     return written;
+}
+
+/**
+ * Add AI HTML below the current content of a wp_editor field, keeping what is there.
+ * Only the addition is sanitized: the user's existing content (embeds, styles) stays as it is.
+ *
+ * @param {string}  editorId Editor ID.
+ * @param {string}  content  Addition.
+ * @param {Object}  options  prepared: the addition is already safe (e.g. sanitizeTranslation).
+ */
+export function appendWpEditorContent(editorId, content, options = {}) {
+    const current = readWpEditorContent(editorId, 'html') || '';
+    const addition = options.prepared ? String(content == null ? '' : content) : sanitizeAiHtml(content);
+    if (!addition.trim()) {
+        return false;
+    }
+    return writeWpEditorContent(editorId, current.trim() ? current + '\n\n' + addition : addition, { prepared: true });
 }
 
 /**
@@ -285,21 +313,87 @@ export function writeTaxonomyChecklist(taxonomy, termIds) {
 }
 
 /**
- * Append custom product attributes into the WooCommerce attributes form when possible.
+ * Tick terms in a hierarchical taxonomy checklist, adding checklist rows for terms that the
+ * page does not list yet (for example terms just created), so they are saved with the post.
+ * Existing ticks are kept.
+ *
+ * @param {string} taxonomy Taxonomy slug.
+ * @param {Array<{id:number,name:string,parent:number}>} terms Terms from /resolve-terms.
+ * @return {boolean} True when at least one term was ticked.
  */
-export function writeProductAttributes(attributes) {
-    const list = (Array.isArray(attributes) ? attributes : []).filter((row) => row && row.name && row.value);
+export function addTaxonomyChecklistTerms(taxonomy, terms) {
+    const list = (Array.isArray(terms) ? terms : []).filter((t) => t && parseInt(t.id, 10) > 0);
     if (!list.length) {
         return false;
+    }
+    const checklist = document.getElementById(taxonomy + 'checklist');
+    const sample = checklist ? checklist.querySelector('input[type="checkbox"]') : null;
+    const inputName = sample ? sample.name : (taxonomy === 'category' ? 'post_category[]' : 'tax_input[' + taxonomy + '][]');
+    let written = false;
+
+    list.forEach((term) => {
+        const id = parseInt(term.id, 10);
+        let box = document.getElementById('in-' + taxonomy + '-' + id);
+        if (!box && checklist) {
+            const li = document.createElement('li');
+            li.id = taxonomy + '-' + id;
+            const label = document.createElement('label');
+            label.className = 'selectit';
+            box = document.createElement('input');
+            box.type = 'checkbox';
+            box.name = inputName;
+            box.id = 'in-' + taxonomy + '-' + id;
+            box.value = String(id);
+            label.appendChild(box);
+            label.appendChild(document.createTextNode(' ' + String(term.name || id)));
+            li.appendChild(label);
+            checklist.insertBefore(li, checklist.firstChild);
+        }
+        if (box) {
+            box.checked = true;
+            dispatchFieldEvents(box);
+            written = true;
+        }
+    });
+
+    return written;
+}
+
+/**
+ * Append custom product attributes into the WooCommerce attributes form when possible.
+ * Attributes whose name is already on the product are skipped, never overwritten.
+ *
+ * @return {{written: boolean, skipped: string[]}}
+ */
+export function writeProductAttributes(attributes) {
+    const result = { written: false, skipped: [] };
+    const list = (Array.isArray(attributes) ? attributes : []).filter((row) => row && row.name && row.value);
+    if (!list.length) {
+        return result;
     }
 
     const $ = typeof window.jQuery === 'function' ? window.jQuery : null;
     const wrap = document.querySelector('#product_attributes .product_attributes') || document.getElementById('product_attributes');
     if (!$ || !wrap) {
-        return false;
+        return result;
     }
 
+    const existingNames = Array.prototype.map.call(
+        wrap.querySelectorAll('input[name^="attribute_names["]'),
+        (input) => String(input.value || '').trim().toLowerCase()
+    );
+    const existingLabels = Array.prototype.map.call(
+        wrap.querySelectorAll('.woocommerce_attribute h3 strong.attribute_name, .woocommerce_attribute h3 strong'),
+        (el) => String(el.textContent || '').trim().toLowerCase()
+    );
+
     list.forEach((row) => {
+        const key = String(row.name).trim().toLowerCase();
+        if (existingNames.indexOf(key) !== -1 || existingNames.indexOf('pa_' + key.replace(/\s+/g, '-')) !== -1 || existingLabels.indexOf(key) !== -1) {
+            result.skipped.push(String(row.name));
+            return;
+        }
+        existingNames.push(key);
         const index = wrap.querySelectorAll('.woocommerce_attribute').length;
         const safeName = String(row.name).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '');
         const safeValue = String(row.value).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -314,7 +408,8 @@ export function writeProductAttributes(attributes) {
             + '<table class="widefat"><tr><td><textarea name="attribute_values[' + index + ']">' + safeValue + '</textarea></td></tr></table>'
             + '</div></div>';
         $(wrap).append(html);
+        result.written = true;
     });
 
-    return true;
+    return result;
 }

@@ -151,18 +151,43 @@ class WACDMG_SEO {
         }
 
         // --- AIOSEO ---
+        // AIOSEO 4+ keeps post SEO in its own table; the _aioseo_* post meta is only a mirror for
+        // translation plugins. Write through its model so the table (and the mirror) are updated.
         if ( $write_aioseo ) {
-            if ( ! empty( $seo_title ) ) {
-                update_post_meta( $post_id, '_aioseo_title', $seo_title );
-                $written = true;
-            }
-            if ( ! empty( $meta_desc ) ) {
-                update_post_meta( $post_id, '_aioseo_description', $meta_desc );
-                $written = true;
-            }
-            if ( ! empty( $focus_kw ) ) {
-                update_post_meta( $post_id, '_aioseo_keywords', $focus_kw );
-                $written = true;
+            if ( $this->wacdmg_aioseo_model_available() ) {
+                $data = array();
+                if ( ! empty( $seo_title ) ) {
+                    $data['title'] = $seo_title;
+                }
+                if ( ! empty( $meta_desc ) ) {
+                    $data['description'] = $meta_desc;
+                }
+                if ( ! empty( $focus_kw ) ) {
+                    $keyphrases                      = $this->wacdmg_aioseo_keyphrases( $post_id );
+                    $keyphrases['focus']['keyphrase'] = $focus_kw;
+                    $keyphrases['focus']['score']     = 0;
+                    $keyphrases['focus']['analysis']  = array();
+                    $data['keyphrases']               = $keyphrases;
+                }
+                if ( $data ) {
+                    $error = \AIOSEO\Plugin\Common\Models\Post::savePost( $post_id, $data );
+                    if ( ! is_string( $error ) ) {
+                        $written = true;
+                    }
+                }
+            } else {
+                if ( ! empty( $seo_title ) ) {
+                    update_post_meta( $post_id, '_aioseo_title', $seo_title );
+                    $written = true;
+                }
+                if ( ! empty( $meta_desc ) ) {
+                    update_post_meta( $post_id, '_aioseo_description', $meta_desc );
+                    $written = true;
+                }
+                if ( ! empty( $focus_kw ) ) {
+                    update_post_meta( $post_id, '_aioseo_focus_keyword', $focus_kw );
+                    $written = true;
+                }
             }
         }
 
@@ -242,18 +267,25 @@ class WACDMG_SEO {
         $written = false;
 
         if ( $write_yoast ) {
-            if ( class_exists( 'WPSEO_Taxonomy_Meta' ) && method_exists( 'WPSEO_Taxonomy_Meta', 'set_value' ) ) {
+            if ( class_exists( 'WPSEO_Taxonomy_Meta' ) && method_exists( 'WPSEO_Taxonomy_Meta', 'set_values' ) && method_exists( 'WPSEO_Taxonomy_Meta', 'get_term_meta' ) ) {
+                // set_values() replaces the term's whole Yoast array, so start from the stored values:
+                // one call per field would keep only the last field and reset unrelated term SEO.
+                $values = WPSEO_Taxonomy_Meta::get_term_meta( (int) $term_id, $taxonomy );
+                $values = is_array( $values ) ? $values : array();
                 if ( $seo_title !== '' ) {
-                    WPSEO_Taxonomy_Meta::set_value( $term_id, $taxonomy, 'wpseo_title', $seo_title );
-                    $written = true;
+                    $values['wpseo_title'] = $seo_title;
+                    $written               = true;
                 }
                 if ( $meta_desc !== '' ) {
-                    WPSEO_Taxonomy_Meta::set_value( $term_id, $taxonomy, 'wpseo_desc', $meta_desc );
-                    $written = true;
+                    $values['wpseo_desc'] = $meta_desc;
+                    $written              = true;
                 }
                 if ( $focus_kw !== '' ) {
-                    WPSEO_Taxonomy_Meta::set_value( $term_id, $taxonomy, 'wpseo_focuskw', $focus_kw );
-                    $written = true;
+                    $values['wpseo_focuskw'] = $focus_kw;
+                    $written                 = true;
+                }
+                if ( $written ) {
+                    WPSEO_Taxonomy_Meta::set_values( (int) $term_id, $taxonomy, $values );
                 }
             } else {
                 if ( $seo_title !== '' ) {
@@ -385,9 +417,17 @@ class WACDMG_SEO {
             $meta['focus_keywords']   = get_post_meta( $post_id, 'rank_math_focus_keyword', true );
             $meta['plugin']           = 'rankmath';
         } elseif ( 'aioseo' === $target || ( 'auto' === $target && class_exists( 'AIOSEO\Plugin\AIOSEO' ) ) ) {
-            $meta['seo_title']        = get_post_meta( $post_id, '_aioseo_title', true );
-            $meta['meta_description'] = get_post_meta( $post_id, '_aioseo_description', true );
-            $meta['focus_keywords']   = get_post_meta( $post_id, '_aioseo_keywords', true );
+            if ( $this->wacdmg_aioseo_model_available() ) {
+                $aioseo_post              = \AIOSEO\Plugin\Common\Models\Post::getPost( $post_id );
+                $keyphrases               = $this->wacdmg_aioseo_keyphrases( $post_id );
+                $meta['seo_title']        = (string) $aioseo_post->title;
+                $meta['meta_description'] = (string) $aioseo_post->description;
+                $meta['focus_keywords']   = (string) $keyphrases['focus']['keyphrase'];
+            } else {
+                $meta['seo_title']        = get_post_meta( $post_id, '_aioseo_title', true );
+                $meta['meta_description'] = get_post_meta( $post_id, '_aioseo_description', true );
+                $meta['focus_keywords']   = get_post_meta( $post_id, '_aioseo_focus_keyword', true );
+            }
             $meta['plugin']           = 'aioseo';
         } elseif ( 'seopress' === $target || ( 'auto' === $target && $this->wacdmg_is_seopress_active() ) ) {
             $meta['seo_title']        = get_post_meta( $post_id, '_seopress_titles_title', true );
@@ -401,6 +441,104 @@ class WACDMG_SEO {
             $meta['plugin']           = 'generic';
         }
 
+        return $meta;
+    }
+
+    /**
+     * Whether AIOSEO's post model (4.0.3+) is available.
+     *
+     * @return bool
+     */
+    private function wacdmg_aioseo_model_available() {
+        return class_exists( '\\AIOSEO\\Plugin\\Common\\Models\\Post' )
+            && method_exists( '\\AIOSEO\\Plugin\\Common\\Models\\Post', 'savePost' )
+            && method_exists( '\\AIOSEO\\Plugin\\Common\\Models\\Post', 'getPost' );
+    }
+
+    /**
+     * AIOSEO keyphrases for a post as an array, with the focus keyphrase slot present.
+     *
+     * @param int $post_id Post ID.
+     * @return array
+     */
+    private function wacdmg_aioseo_keyphrases( $post_id ) {
+        $value = \AIOSEO\Plugin\Common\Models\Post::getPost( $post_id )->keyphrases;
+        if ( is_string( $value ) ) {
+            $value = json_decode( $value, true );
+        } elseif ( is_object( $value ) ) {
+            $value = json_decode( wp_json_encode( $value ), true );
+        }
+        if ( ! is_array( $value ) ) {
+            $value = array();
+        }
+        if ( ! isset( $value['focus'] ) || ! is_array( $value['focus'] ) ) {
+            $value['focus'] = array();
+        }
+        $value['focus'] = array_merge( array( 'keyphrase' => '', 'score' => 0, 'analysis' => array() ), $value['focus'] );
+        if ( ! isset( $value['additional'] ) || ! is_array( $value['additional'] ) ) {
+            $value['additional'] = array();
+        }
+        return $value;
+    }
+
+    /**
+     * The integration that receives values first: the configured target, or the first active
+     * SEO plugin in 'auto' mode, or 'generic' when none is active.
+     *
+     * @return string yoast|rankmath|aioseo|seopress|generic
+     */
+    public function wacdmg_get_seo_target() {
+        $target = $this->wacdmg_get_integration_target();
+        if ( 'auto' !== $target ) {
+            return $target;
+        }
+        $active = $this->wacdmg_detect_seo_plugins();
+        return $active ? $active[0] : 'generic';
+    }
+
+    /**
+     * Get existing SEO meta for a taxonomy term, from the same integration the writer uses first.
+     *
+     * @param int    $term_id  Term ID.
+     * @param string $taxonomy Taxonomy slug.
+     * @return array seo_title, meta_description, focus_keywords, plugin.
+     */
+    public function wacdmg_get_existing_term_seo_meta( $term_id, $taxonomy = '' ) {
+        $term_id = intval( $term_id );
+        $meta    = array(
+            'seo_title'        => '',
+            'meta_description' => '',
+            'focus_keywords'   => '',
+            'plugin'           => 'none',
+        );
+        $term = get_term( $term_id );
+        if ( ! $term || is_wp_error( $term ) ) {
+            return $meta;
+        }
+        if ( '' === $taxonomy ) {
+            $taxonomy = $term->taxonomy;
+        }
+
+        $plugin = $this->wacdmg_get_seo_target();
+        $keys   = array(
+            'rankmath' => array( 'rank_math_title', 'rank_math_description', 'rank_math_focus_keyword' ),
+            'aioseo'   => array( '_aioseo_title', '_aioseo_description', '_aioseo_keywords' ),
+            'seopress' => array( '_seopress_titles_title', '_seopress_titles_desc', '_seopress_analysis_target_kw' ),
+            'generic'  => array( '_wacdmg_seo_title', '_wacdmg_meta_description', '_wacdmg_focus_keywords' ),
+            'yoast'    => array( 'wpseo_title', 'wpseo_desc', 'wpseo_focuskw' ),
+        );
+
+        if ( 'yoast' === $plugin && class_exists( 'WPSEO_Taxonomy_Meta' ) && method_exists( 'WPSEO_Taxonomy_Meta', 'get_term_meta' ) ) {
+            $meta['seo_title']        = (string) WPSEO_Taxonomy_Meta::get_term_meta( $term_id, $taxonomy, 'title' );
+            $meta['meta_description'] = (string) WPSEO_Taxonomy_Meta::get_term_meta( $term_id, $taxonomy, 'desc' );
+            $meta['focus_keywords']   = (string) WPSEO_Taxonomy_Meta::get_term_meta( $term_id, $taxonomy, 'focuskw' );
+        } else {
+            $k = isset( $keys[ $plugin ] ) ? $keys[ $plugin ] : $keys['generic'];
+            $meta['seo_title']        = (string) get_term_meta( $term_id, $k[0], true );
+            $meta['meta_description'] = (string) get_term_meta( $term_id, $k[1], true );
+            $meta['focus_keywords']   = (string) get_term_meta( $term_id, $k[2], true );
+        }
+        $meta['plugin'] = $plugin;
         return $meta;
     }
 }

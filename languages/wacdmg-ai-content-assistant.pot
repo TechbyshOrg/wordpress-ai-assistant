@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Product Descriptions & SEO Meta for WooCommerce 2.1.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wacdmg-ai-content-assistant\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: AI Product Descriptions & SEO Meta for WooCommerce 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wordpress-ai-assistant\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-13T14:45:55+00:00\n"
+"POT-Creation-Date: 2026-12-15T13:53:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wacdmg-ai-content-assistant\n"
 
 #. Plugin Name of the plugin
 #: wacdmg-ai-content-assistant.php
-#: includes/class-wacdmg-admin.php:59
+#: includes/class-wacdmg-admin.php:143
 msgid "AI Product Descriptions & SEO Meta for WooCommerce"
 msgstr ""
 
@@ -40,181 +40,905 @@ msgstr ""
 msgid "https://techbysh.com"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:52
+#: includes/class-wacdmg-admin-api.php:315
+msgid "Your account is not allowed to use AI generation on this site. Ask an administrator for access."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:325
+#: includes/class-wacdmg-admin-api.php:3093
+#: includes/class-wacdmg-admin-api.php:3213
+msgid "You cannot edit this item."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:333
+msgid "You cannot edit this term."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:667
+#: includes/class-wacdmg-admin-api.php:707
+msgid "%s declined to write this: its safety filter or content policy stopped the response. Change the request or the source text and try again."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:671
+msgid "%s stopped before writing any text because it reached its output limit (reasoning models can use it all on thinking). Try again, or choose a model without reasoning."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:675
+msgid "%s returned a response that could not be read. Try again later."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:679
+msgid "%s returned an empty response. Try again, or choose another model."
+msgstr ""
+
+#. translators: 1: provider name, 2: number of seconds
+#: includes/class-wacdmg-admin-api.php:686
+msgid "%1$s did not answer within %2$d seconds, so the request was stopped and nothing was changed. Try again. If it keeps happening, choose a faster model (models that reason before answering can take minutes) or ask your host whether outgoing connections are slow."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:693
+msgid "Could not reach %s from this server. Check the server's internet connection or firewall."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:699
+msgid "%s is limiting requests (rate limit or usage quota). Wait a minute and try again. If it keeps happening, check the quota for your plan in Google AI Studio."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:703
+msgid "%s reports no remaining credit or quota for this key. Add billing or credit in your provider account, then try again."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:712
+msgid "%s accepted the key but refused this request. The key may not have access to this model or API, or the service may not be available in your region. Check your provider account."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:716
+msgid "%s rejected the API key. Check that you copied the whole key, that it is active, and that it belongs to this provider."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:720
+msgid "%s is limiting requests right now (rate limit). Wait a minute and try again."
+msgstr ""
+
+#. translators: 1: model ID, 2: provider name
+#: includes/class-wacdmg-admin-api.php:724
+msgid "The model \"%1$s\" is not available from %2$s for this key. It may be retired or not enabled for your account. Choose another model."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:728
+msgid "%s is temporarily unavailable. Try again later."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:732
+msgid "%s returned an unexpected response."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:803
+#: includes/class-wacdmg-admin-api.php:1147
+msgid "The settings form was empty. Reload the page and try again."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:842
+msgid "Settings saved. Provider, model and API key changes were not saved: use \"Save & Test Connection\" for those."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:843
+#: assets/js/app.js:12
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:886
+msgid "Unknown provider."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:895
+msgid "No key was stored for this provider."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:912
+msgid "The %s API key was removed."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1155
+msgid "Choose an AI provider."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1163
+msgid "The model name contains characters that are not allowed. Choose a model from the list."
+msgstr ""
+
+#. translators: %s: provider name.
+#: includes/class-wacdmg-admin-api.php:1189
+#: assets/js/app.js:9
+msgid "Enter your %s API key first. Nothing was saved."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1196
+#: includes/class-wacdmg-admin-api.php:1272
+msgid "A connection test is already running. Wait for it to finish."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1217
+msgid "Your settings were not saved; the previous configuration is unchanged."
+msgstr ""
+
+#. translators: 1: provider name, 2: model ID
+#: includes/class-wacdmg-admin-api.php:1247
+msgid "Saved. Connected to %1$s with model %2$s."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1268
+#: assets/js/app.js:12
+msgid "Enter your Together.ai API key first. Nothing was saved."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1285
+msgid "The Together.ai key was not saved; the previous key is unchanged."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1292
+msgid "Saved. The Together.ai key works."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1934
+msgid "Unknown taxonomy."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1937
+msgid "No terms to apply."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1941
+msgid "You are not allowed to assign terms in this taxonomy."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:1946
+msgid "This taxonomy does not apply to this item."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2307
+msgid "You cannot edit this product."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2521
+msgid "Nothing to generate."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2555
+msgid "SEO integration is not available."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2558
+msgid "Save the item first, then apply the SEO meta."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2565
+msgid "Item not found."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2580
+msgid "There are no SEO values to apply."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2587
+msgid "All in One SEO has no category or tag SEO fields in its free version, and this plugin cannot write to its Pro term settings. Nothing was saved."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2617
+msgid "No supported SEO plugin is active, so the values were stored as plugin meta. Your theme will not output them until an SEO plugin is active."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2620
+msgid "The SEO plugin did not accept the values. Nothing was changed."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:2624
+msgid "Some SEO fields could not be saved."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3060
+msgid "Built-in templates cannot be deleted."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3089
+msgid "Write the template text first."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3156
+msgid "The Content Overview needs WooCommerce."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3216
+msgid "This is not a product variation."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3242
+msgid "Enter a name or title first."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3245
+msgid "There is no text to work from yet."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3272
+msgid "That template no longer exists."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3398
+msgid "The AI request failed."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3408
+msgid "Choose another model under AI Assistant → Settings."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:3461
+msgid "No AI provider is set up yet. An administrator needs to add an API key under AI Assistant → Settings and click \"Save & Test Connection\"."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/class-wacdmg-admin-api.php:3480
+msgid "No API key is saved for %s. An administrator needs to add one under AI Assistant → Settings and click \"Save & Test Connection\"."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4372
+msgid "Product description"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4372
+msgid "Benefits, features and a call to action, formatted with lists."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4373
+msgid "Short product description"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4373
+msgid "Two or three sentences for the product summary."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4374
+msgid "Product FAQ"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4374
+msgid "Five buyer questions with short answers."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4375
+msgid "How to use and care"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4375
+msgid "Numbered usage or care steps."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4376
+msgid "Promotional copy"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4376
+msgid "A short text for emails, banners or campaigns."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4377
+msgid "Blog post introduction"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4377
+msgid "An opening paragraph under 150 words."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4378
+#: assets/js/block-enhancer.js:3
+msgid "Blog post outline"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4378
+msgid "Section headings with key points."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4379
+msgid "About page"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4379
+msgid "Who you are, what you offer and why to trust you."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4380
+msgid "Category page introduction"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4380
+msgid "A short introduction for a shop category."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4381
+#: assets/js/app.js:3
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "SEO title"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4381
+msgid "A search title of about 60 characters."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4382
+#: assets/js/app.js:3
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "Meta description"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4382
+msgid "A search snippet of about 155 characters."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4383
+msgid "Focus keywords"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4383
+msgid "Keyword ideas for the item."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4384
+msgid "Product photo prompt"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4384
+msgid "An image prompt for a clean product photo."
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4385
+msgid "Featured image prompt"
+msgstr ""
+
+#: includes/class-wacdmg-admin-api.php:4385
+msgid "An image prompt for a post’s featured image."
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:99
+msgid "AI access for Contributors is now disabled by default. You can enable it in Settings if Contributors need to generate AI content."
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:101
+msgid "Open the setting"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:102
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:113
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:136
 msgid "AI Product Descriptions & SEO Meta for WooCommerce does not collect data from site visitors and sets no cookies. The text below describes how site staff use AI services; review it and keep only what applies to your site."
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:54
+#: includes/class-wacdmg-admin.php:138
 msgid "Suggested text:"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:55
+#: includes/class-wacdmg-admin.php:139
 msgid "We use third-party artificial intelligence (AI) services to help write and edit content on this website, such as product descriptions, page text, image descriptions, and search engine metadata. When our staff use these tools, the content being worked on (for example a product name, existing text, or an image from our media library) is sent to the AI provider we have chosen to generate a suggestion. We do not send visitor or customer personal data, such as order details, to these services. The providers we may use include OpenAI, Google (Gemini), Anthropic (Claude), Mistral AI, Groq, OpenRouter, and Together AI, each under its own privacy policy."
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:78
-#: includes/class-wacdmg-admin.php:104
-#: includes/class-wacdmg-admin.php:105
+#: includes/class-wacdmg-admin.php:162
+#: includes/class-wacdmg-admin.php:251
+#: includes/class-wacdmg-admin.php:252
+#: includes/class-wacdmg-admin.php:329
+#: assets/js/app.js:12
 msgid "Settings"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:92
-#: includes/class-wacdmg-admin.php:93
+#: includes/class-wacdmg-admin.php:210
+#: includes/class-wacdmg-admin.php:211
+#: includes/class-wacdmg-admin.php:346
+#: includes/class-wacdmg-admin.php:1208
 msgid "AI Assistant"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:114
-#: includes/class-wacdmg-admin.php:115
-msgid "Image Generator"
+#: includes/class-wacdmg-admin.php:221
+#: includes/class-wacdmg-admin.php:222
+#: includes/class-wacdmg-admin.php:326
+msgid "Overview"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:124
-#: includes/class-wacdmg-admin.php:125
-#: templates/admin-wacdmg-templates.php:3
-msgid "Content Templates"
-msgstr ""
-
-#: includes/class-wacdmg-admin.php:134
-#: includes/class-wacdmg-admin.php:135
-msgid "Usage Log"
-msgstr ""
-
-#: includes/class-wacdmg-admin.php:143
-#: includes/class-wacdmg-admin.php:144
+#: includes/class-wacdmg-admin.php:232
+#: includes/class-wacdmg-admin.php:233
+#: includes/class-wacdmg-admin.php:327
+#: includes/class-wacdmg-admin.php:1258
+#: assets/js/app.js:12
 msgid "Bulk Fill"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:584
-#: block-app/src/wpBlock/image-alt-extension.jsx:79
+#: includes/class-wacdmg-admin.php:242
+#: includes/class-wacdmg-admin.php:243
+#: includes/class-wacdmg-admin.php:328
+#: includes/class-wacdmg-admin.php:1238
+#: assets/js/app.js:12
+msgid "Templates"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:261
+#: includes/class-wacdmg-admin.php:262
+#: includes/class-wacdmg-admin.php:339
+#: includes/class-wacdmg-admin.php:1228
+#: assets/js/app.js:12
+msgid "Image Generator"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:270
+#: includes/class-wacdmg-admin.php:271
+#: includes/class-wacdmg-admin.php:340
+#: includes/class-wacdmg-admin.php:1248
+msgid "Usage Log"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:360
+#: assets/js/app.js:3
+msgid "More"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:726
+msgid "English"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:727
+msgid "Portuguese"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:728
+msgid "Portuguese (Brazil)"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:729
+msgid "Spanish"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:730
+msgid "French"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:731
+msgid "German"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:732
+msgid "Italian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:733
+msgid "Dutch"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:734
+msgid "Polish"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:735
+msgid "Greek"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:736
+msgid "Turkish"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:737
+msgid "Russian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:738
+msgid "Ukrainian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:739
+msgid "Czech"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:740
+msgid "Romanian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:741
+msgid "Hungarian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:742
+msgid "Swedish"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:743
+msgid "Danish"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:744
+msgid "Norwegian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:745
+msgid "Finnish"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:746
+msgid "Arabic"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:747
+msgid "Persian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:748
+msgid "Hebrew"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:749
+msgid "Urdu"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:750
+msgid "Hindi"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:751
+msgid "Bengali"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:752
+msgid "Malayalam"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:753
+msgid "Tamil"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:754
+msgid "Indonesian"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:755
+msgid "Vietnamese"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:756
+msgid "Thai"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:757
+msgid "Chinese (Simplified)"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:758
+msgid "Chinese (Traditional)"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:759
+msgid "Japanese"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:760
+msgid "Korean"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:1095
+#: assets/js/block-enhancer.js:4
 msgid "AI Alt Text"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:589
-#: includes/class-wacdmg-field-ui.php:48
-msgid "Generate with AI"
+#: includes/class-wacdmg-admin.php:1100
+msgid "Write alt text with AI"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:594
+#: includes/class-wacdmg-admin.php:1105
 msgid "AI Caption"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:599
-msgid "Generate caption"
+#: includes/class-wacdmg-admin.php:1110
+msgid "Write caption with AI"
 msgstr ""
 
-#: includes/class-wacdmg-admin.php:718
+#: includes/class-wacdmg-admin.php:1195
+#: assets/js/app.js:9
+#: assets/js/app.js:11
+#: assets/js/app.js:12
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:1196
+msgid "This screen needs JavaScript."
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:1218
+msgid "AI Assistant Settings"
+msgstr ""
+
+#: includes/class-wacdmg-admin.php:1284
 msgid "AI fill empty content"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:84
-msgid "I no longer need the plugin"
+#. translators: %s: number of products.
+#: includes/class-wacdmg-content-insights.php:464
+msgid "%s product without a description"
+msgid_plural "%s products without a description"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of products.
+#: includes/class-wacdmg-content-insights.php:466
+msgid "%s product with a very short description"
+msgid_plural "%s products with a very short description"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of products.
+#: includes/class-wacdmg-content-insights.php:468
+msgid "%s product without a short description"
+msgid_plural "%s products without a short description"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of products.
+#: includes/class-wacdmg-content-insights.php:470
+msgid "%s product without an SEO title or meta description"
+msgid_plural "%s products without an SEO title or meta description"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images.
+#: includes/class-wacdmg-content-insights.php:472
+msgid "%s product image without alt text"
+msgid_plural "%s product images without alt text"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date and time.
+#: includes/class-wacdmg-content-insights.php:481
+msgid "Content Overview, calculated %s"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:89
+#. translators: %s: maximum number of items listed.
+#: includes/class-wacdmg-content-insights.php:490
+msgid "Showing the first %s."
+msgstr ""
+
+#: includes/class-wacdmg-content-insights.php:496
+msgid "Some items have changed since; refresh the overview for current numbers."
+msgstr ""
+
+#: includes/class-wacdmg-content-insights.php:498
+msgid "Show all"
+msgstr ""
+
+#: includes/class-wacdmg-content-insights.php:499
+msgid "Back to Overview"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:85
+msgid "I no longer need it"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:90
 msgid "I found a better plugin"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:91
+#: includes/class-wacdmg-deactivation-feedback.php:92
 msgid "Which plugin? (optional)"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:94
-msgid "The plugin didn't work as expected"
+#: includes/class-wacdmg-deactivation-feedback.php:95
+msgid "A feature I need is missing"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:96
-msgid "What went wrong? (optional)"
+#: includes/class-wacdmg-deactivation-feedback.php:97
+msgid "Anything else we should know? (optional)"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:99
+#: includes/class-wacdmg-deactivation-feedback.php:100
+msgid "I had a technical problem"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:102
+msgid "What happened? (optional)"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:105
 msgid "It broke my site or conflicts with another plugin"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:101
+#: includes/class-wacdmg-deactivation-feedback.php:107
 msgid "Which plugin or theme conflicts, or what broke? (optional)"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:104
-msgid "It's missing a feature I need"
+#: includes/class-wacdmg-deactivation-feedback.php:110
+msgid "It was too complicated to use"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:106
-msgid "Which feature do you need? (optional)"
-msgstr ""
-
-#: includes/class-wacdmg-deactivation-feedback.php:109
-msgid "It's too complicated to use"
-msgstr ""
-
-#: includes/class-wacdmg-deactivation-feedback.php:111
+#: includes/class-wacdmg-deactivation-feedback.php:112
 msgid "What was confusing? (optional)"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:114
-msgid "It's a temporary deactivation, I'm just debugging"
+#: includes/class-wacdmg-deactivation-feedback.php:115
+msgid "It's temporary, I'm troubleshooting"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:119
+#: includes/class-wacdmg-deactivation-feedback.php:120
+#: includes/class-wacdmg-deactivation-feedback.php:146
+#: includes/class-wacdmg-deactivation-feedback.php:160
+#: includes/class-wacdmg-deactivation-feedback.php:171
 msgid "Other"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:121
-msgid "Please tell us more (optional)"
+#: includes/class-wacdmg-deactivation-feedback.php:122
+msgid "Tell us more (optional)"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:273
+#: includes/class-wacdmg-deactivation-feedback.php:137
+msgid "What was better about it?"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:139
+msgid "Easier to use"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:140
+msgid "Better AI results"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:141
+msgid "No API key required"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:142
+msgid "Better free usage"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:143
+msgid "Better bulk generation"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:144
+msgid "Better language support"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:145
+msgid "More features"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:150
+msgid "Which kind of feature?"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:152
+msgid "Bulk generation capabilities"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:153
+msgid "Additional AI providers"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:154
+msgid "Language support"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:155
+msgid "SEO functionality"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:156
+msgid "Image generation"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:157
+msgid "Product customization"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:158
+msgid "Editor integration"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:159
+msgid "Automation"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:164
+msgid "What went wrong?"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:166
+msgid "Connection or setup"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:167
+msgid "Generation failed"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:168
+msgid "Incorrect AI output"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:169
+msgid "Slow performance"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:170
+msgid "Editor compatibility"
+msgstr ""
+
+#: includes/class-wacdmg-deactivation-feedback.php:380
 msgid "Deactivating..."
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:274
-#: includes/class-wacdmg-deactivation-feedback.php:351
+#: includes/class-wacdmg-deactivation-feedback.php:381
+#: includes/class-wacdmg-deactivation-feedback.php:482
 msgid "Submit & Deactivate"
 msgstr ""
 
+#: includes/class-wacdmg-deactivation-feedback.php:403
+msgid "Could you tell us why you're leaving?"
+msgstr ""
+
 #. translators: %s: plugin name
-#: includes/class-wacdmg-deactivation-feedback.php:291
-msgid "Quick feedback - why are you deactivating %s?"
+#: includes/class-wacdmg-deactivation-feedback.php:409
+msgid "Optional feedback about %s. Choose a reason, or skip."
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:302
-msgid "Your answer helps us improve. It takes 5 seconds."
-msgstr ""
-
-#: includes/class-wacdmg-deactivation-feedback.php:304
+#: includes/class-wacdmg-deactivation-feedback.php:416
 msgid "Close and keep the plugin active"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:312
+#: includes/class-wacdmg-deactivation-feedback.php:424
 msgid "Reason for deactivating"
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:325
-msgid "Plugin name"
+#: includes/class-wacdmg-deactivation-feedback.php:468
+msgid "You may contact me about this: include my site address and admin email."
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:327
-msgid "Type your answer here…"
+#: includes/class-wacdmg-deactivation-feedback.php:472
+msgid "Sent only if you click Submit & Deactivate: your answer, the plugin, WordPress and PHP versions, site language and theme name. Your site address and email are sent only if you tick the box above."
 msgstr ""
 
-#: includes/class-wacdmg-deactivation-feedback.php:340
-msgid "Share my site URL and admin email so you can contact me about this issue."
-msgstr ""
-
-#: includes/class-wacdmg-deactivation-feedback.php:346
+#: includes/class-wacdmg-deactivation-feedback.php:477
 msgid "Skip & Deactivate"
 msgstr ""
 
-#: includes/class-wacdmg-field-ui.php:34
+#: includes/class-wacdmg-field-ui.php:51
 msgid "field"
 msgstr ""
 
-#: includes/class-wacdmg-field-ui.php:49
-#: block-app/src/wpBlock/text-block-extension.jsx:132
+#: includes/class-wacdmg-field-ui.php:65
+msgid "Generate with AI"
+msgstr ""
+
+#: includes/class-wacdmg-field-ui.php:66
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:110
 msgid "Improve"
 msgstr ""
 
-#: includes/class-wacdmg-field-ui.php:50
-#: block-app/src/wpBlock/text-block-extension.jsx:133
+#: includes/class-wacdmg-field-ui.php:67
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:113
 msgid "Translate"
 msgstr ""
 
@@ -235,7 +959,7 @@ msgid "The generated image is too large to save."
 msgstr ""
 
 #: includes/class-wacdmg-image-ai.php:81
-#: includes/class-wacdmg-image-ai.php:184
+#: includes/class-wacdmg-image-ai.php:188
 msgid "Could not write a temporary file for the image."
 msgstr ""
 
@@ -251,481 +975,3572 @@ msgstr ""
 msgid "Choose an image from the Media Library first. AI alt text needs to see the image itself."
 msgstr ""
 
-#: includes/class-wacdmg-image-ai.php:179
+#: includes/class-wacdmg-image-ai.php:183
 msgid "Could not read this image file."
 msgstr ""
 
-#: includes/class-wacdmg-image-ai.php:242
-#: includes/class-wacdmg-image-ai.php:250
+#: includes/class-wacdmg-image-ai.php:246
+#: includes/class-wacdmg-image-ai.php:254
 msgid "This image format cannot be sent to the AI provider."
 msgstr ""
 
-#: templates/admin-wacdmg-bulk-products.php:3
-msgid "AI Bulk Fill"
+#: includes/class-wacdmg-product-context.php:577
+msgid "Organic Cotton Crew Tee"
 msgstr ""
 
-#: templates/admin-wacdmg-image-generator.php:3
-msgid "AI Image Generator"
+#: includes/class-wacdmg-product-context.php:580
+msgid "A crew-neck T-shirt made from 100% organic cotton."
 msgstr ""
 
-#: templates/admin-wacdmg-settings.php:3
-msgid "AI Assistant Settings"
+#: includes/class-wacdmg-product-context.php:582
+msgid "T-shirts"
 msgstr ""
 
-#: templates/admin-wacdmg-usage-log.php:3
-msgid "AI Usage Log"
+#: includes/class-wacdmg-product-context.php:583
+msgid "cotton"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:45
-msgid "Please enter an image prompt."
+#: includes/class-wacdmg-product-context.php:586
+msgid "Material"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:71
-msgid "Image generated and set as Featured Image!"
+#: includes/class-wacdmg-product-context.php:586
+msgid "100% organic cotton"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:72
-msgid "Image generated and saved to Media Library!"
+#: includes/class-wacdmg-product-context.php:587
+#: includes/class-wacdmg-product-context.php:589
+#: assets/js/app.js:12
+msgid "Size"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:73
-msgid "Image generated!"
+#: includes/class-wacdmg-prompt-builder.php:727
+msgid "a warranty or guarantee"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:76
-msgid "Failed to generate image."
+#: includes/class-wacdmg-prompt-builder.php:728
+msgid "a certification"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:80
-msgid "Network error. Check your image generation settings."
+#: includes/class-wacdmg-prompt-builder.php:729
+msgid "water resistance"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:99
-msgid "AI Featured Image"
+#: includes/class-wacdmg-prompt-builder.php:730
+msgid "a country of origin"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:103
-msgid "Image Prompt"
+#: includes/class-wacdmg-prompt-builder.php:731
+msgid "an environmental claim"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:104
-msgid "Describe the image you want to generate."
+#: includes/class-wacdmg-prompt-builder.php:732
+msgid "a health or skin claim"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:108
-msgid "e.g., Professional product photo on white background..."
+#: includes/class-wacdmg-prompt-builder.php:733
+msgid "delivery"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:113
-msgid "Auto-fill from post title"
+#: includes/class-wacdmg-prompt-builder.php:734
+msgid "a discount or sale"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:118
-msgid "Style Preset"
+#: includes/class-wacdmg-prompt-builder.php:735
+msgid "reviews or popularity"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:125
-msgid "Save to Media Library"
+#: includes/class-wacdmg-prompt-builder.php:736
+msgid "a measurement"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:131
-msgid "Set as Featured Image"
+#: includes/class-wacdmg-prompt-builder.php:744
+msgid "An unfilled template placeholder was removed from the answer."
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:143
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:286
-#: block-app/src/wpBlock/seo-panel-extension.jsx:113
-#: block-app/src/wpBlock/text-block-extension.jsx:165
-msgid "Generating..."
+#. translators: %s: comma-separated list such as "a warranty or guarantee, a measurement".
+#: includes/class-wacdmg-prompt-builder.php:750
+msgid "This text mentions %s, which is not in the product details. Check it before applying."
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:143
-msgid "Generate Image"
+#: includes/class-wacdmg-template-variables.php:36
+msgid "Product name"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:151
-#: block-app/src/wpBlock/image-alt-extension.jsx:116
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:299
-#: block-app/src/wpBlock/product-ai-panel.jsx:473
-#: block-app/src/wpBlock/seo-panel-extension.jsx:121
-#: block-app/src/wpBlock/text-block-extension.jsx:177
-msgid "Cancel"
+#: includes/class-wacdmg-template-variables.php:36
+msgid "The product title, including unsaved changes."
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:165
-msgid "AI Generated"
+#: includes/class-wacdmg-template-variables.php:37
+msgid "Product type"
 msgstr ""
 
-#: block-app/src/wpBlock/ai-image-panel.jsx:175
-msgid "View in Media Library"
+#: includes/class-wacdmg-template-variables.php:37
+msgid "Simple, variable, grouped or external."
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:55
-msgid "Caption added. Review it before saving."
+#: includes/class-wacdmg-template-variables.php:38
+msgid "Brand"
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:56
-msgid "Alt text added. Review it before saving."
+#: includes/class-wacdmg-template-variables.php:38
+msgid "The product’s brand, if one is assigned."
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:61
-#: block-app/src/wpBlock/product-ai-panel.jsx:126
-msgid "Generation failed."
+#: includes/class-wacdmg-template-variables.php:39
+#: assets/js/app.js:9
+#: assets/js/app.js:17
+#: assets/js/app.js:18
+msgid "Categories"
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:67
-#: block-app/src/wpBlock/text-block-extension.jsx:113
-msgid "Network error."
+#: includes/class-wacdmg-template-variables.php:39
+msgid "Assigned categories, comma separated."
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:82
-msgid "AI alt text needs an image from the Media Library. Images inserted from a URL cannot be read."
+#: includes/class-wacdmg-template-variables.php:40
+#: assets/js/app.js:9
+#: assets/js/app.js:17
+#: assets/js/app.js:18
+msgid "Tags"
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:92
-#: block-app/src/wpBlock/image-alt-extension.jsx:103
-msgid "Looking at the image..."
+#: includes/class-wacdmg-template-variables.php:40
+msgid "Assigned tags, comma separated."
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:93
-msgid "Generate Alt Text"
+#: includes/class-wacdmg-template-variables.php:41
+#: assets/js/app.js:17
+msgid "Attributes"
 msgstr ""
 
-#: block-app/src/wpBlock/image-alt-extension.jsx:104
-msgid "Generate Caption"
+#: includes/class-wacdmg-template-variables.php:41
+msgid "Visible attributes, such as Material: Cotton."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:171
-msgid "Content generated successfully!"
+#: includes/class-wacdmg-template-variables.php:42
+msgid "Variation options"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:173
-#: block-app/src/wpBlock/text-block-extension.jsx:107
-msgid "Error generating content."
+#: includes/class-wacdmg-template-variables.php:42
+msgid "Options shoppers choose from, such as Size: S, M, L."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:177
-msgid "Network error. Please check your connection."
+#: includes/class-wacdmg-template-variables.php:43
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/app.js:25
+#: assets/js/block-enhancer.js:4
+msgid "Description"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:187
-msgid "Replace current content with previous content?"
+#: includes/class-wacdmg-template-variables.php:43
+msgid "The current description, attached as source text."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:196
-#: assets/js/block-enhancer.js:27385
-msgid "AI Content Generator"
+#: includes/class-wacdmg-template-variables.php:44
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+msgid "Short description"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:200
-#: assets/js/block-enhancer.js:27390
-msgid "Generation Type"
+#: includes/class-wacdmg-template-variables.php:44
+msgid "The current short description or excerpt, attached as source text."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:215
-#: block-app/src/wpBlock/text-block-extension.jsx:140
-#: assets/js/block-enhancer.js:27405
-msgid "Custom Prompt"
+#: includes/class-wacdmg-template-variables.php:45
+msgid "Title"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:216
-msgid "Enter your instructions..."
+#: includes/class-wacdmg-template-variables.php:45
+msgid "The post or product title."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:224
-#: block-app/src/wpBlock/product-ai-panel.jsx:144
-#: block-app/src/wpBlock/text-block-extension.jsx:147
+#: includes/class-wacdmg-template-variables.php:46
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Focus keyword"
+msgstr ""
+
+#: includes/class-wacdmg-template-variables.php:46
+msgid "The focus keyword set in your SEO plugin, if any."
+msgstr ""
+
+#: includes/class-wacdmg-template-variables.php:47
+msgid "Target audience"
+msgstr ""
+
+#: includes/class-wacdmg-template-variables.php:47
+#: includes/class-wacdmg-template-variables.php:50
+msgid "From Writing Preferences."
+msgstr ""
+
+#: includes/class-wacdmg-template-variables.php:48
+#: assets/js/app.js:3
+#: assets/js/app.js:21
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:369
 msgid "Tone"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:231
-#: block-app/src/wpBlock/product-ai-panel.jsx:150
-#: block-app/src/wpBlock/text-block-extension.jsx:153
+#: includes/class-wacdmg-template-variables.php:48
+msgid "The tone chosen for this generation."
+msgstr ""
+
+#: includes/class-wacdmg-template-variables.php:49
+#: assets/js/app.js:21
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:357
 msgid "Language"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:239
-msgid "Use template"
+#: includes/class-wacdmg-template-variables.php:49
+msgid "The output language for this generation."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:242
-#: block-app/src/wpBlock/product-ai-panel.jsx:161
-msgid "Select template..."
+#: includes/class-wacdmg-template-variables.php:50
+#: assets/js/app.js:12
+msgid "Brand voice"
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:261
-msgid "Limit Word Count"
+#. translators: %d: HTTP status code.
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:1164
+#: assets/js/media-alt.js:65
+msgid "Your web server stopped waiting before the AI answered (error %d). This usually means a hosting time limit is shorter than the AI model needs. Try again, choose a faster model, or ask your host to allow requests of at least 2 minutes."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:268
-msgid "Max Words"
+#. translators: %d: HTTP status code.
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "The request failed (error %d)."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:287
-#: block-app/src/wpBlock/text-block-extension.jsx:166
-#: assets/js/block-enhancer.js:27439
-msgid "Generate Content"
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "The request failed. Try again."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:304
-#: assets/js/block-enhancer.js:27469
-#: assets/js/block-enhancer.js:27482
-msgid "Reuse Previous Content"
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "You do not have permission to use AI generation here. Ask an administrator."
 msgstr ""
 
-#: block-app/src/wpBlock/paragraph-block-extension.jsx:324
-msgid "Reset All"
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Could not reach your site. Check your connection and try again."
 msgstr ""
 
-#: block-app/src/wpBlock/product-ai-panel.jsx:116
-msgid "Please add a product title first."
+#: assets/js/app.js:3
+msgid "1024 × 1024 (square)"
 msgstr ""
 
-#: block-app/src/wpBlock/product-ai-panel.jsx:140
-msgid "AI Product Assistant"
+#: assets/js/app.js:3
+msgid "1536 × 1024 (landscape)"
 msgstr ""
 
-#: block-app/src/wpBlock/product-ai-panel.jsx:158
+#: assets/js/app.js:3
+msgid "1024 × 1536 (portrait)"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Low (fastest, lowest cost)"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Medium"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "High (most detail, highest cost)"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Natural"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:93
+msgid "Professional"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:94
+msgid "Friendly"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:92
+msgid "Persuasive"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:95
+msgid "Premium"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Technical"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Casual"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:97
+msgid "Informative"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:96
+msgid "Minimal and direct"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:98
+msgid "Playful"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:99
+msgid "Action-oriented"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:12
+msgid "Products"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Posts and articles"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Pages"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "SEO"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Image prompts"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "General"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:16
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:400
+#: assets/js/field-assistant.js:875
+#: assets/js/field-assistant.js:922
+#: assets/js/media-alt.js:111
+msgid "Cancel"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Try again"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:851
+#: assets/js/media-alt.js:26
+msgid "Open Settings"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:860
+#: assets/js/media-alt.js:31
+msgid "Technical details"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Hide options"
+msgstr ""
+
+#. translators: %s: tone and language, e.g. "Persuasive · German".
+#: assets/js/app.js:3
+msgid "Options: %s"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Output language"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:959
+msgid "Translation"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:17
+#: assets/js/block-enhancer.js:4
 msgid "Template"
 msgstr ""
 
-#: block-app/src/wpBlock/product-ai-panel.jsx:174
-#: block-app/src/wpBlock/product-ai-panel.jsx:198
-#: block-app/src/wpBlock/product-ai-panel.jsx:215
-#: block-app/src/wpBlock/product-ai-panel.jsx:233
-#: block-app/src/wpBlock/product-ai-panel.jsx:252
-#: block-app/src/wpBlock/product-ai-panel.jsx:278
-#: block-app/src/wpBlock/product-ai-panel.jsx:302
-#: block-app/src/wpBlock/product-ai-panel.jsx:326
-#: block-app/src/wpBlock/product-ai-panel.jsx:349
-#: block-app/src/wpBlock/product-ai-panel.jsx:401
-#: block-app/src/wpBlock/product-ai-panel.jsx:417
-#: block-app/src/wpBlock/product-ai-panel.jsx:434
-msgid "Failed."
+#: assets/js/app.js:3
+msgid "Instructions"
 msgstr ""
 
-#: block-app/src/wpBlock/product-ai-panel.jsx:177
-msgid "Description generated from template."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:181
-msgid "Run Template"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:187
-msgid "Missing: "
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:201
-msgid "Description generated."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:205
-msgid "Generate Description"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:219
-msgid "Title updated."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:223
-msgid "Improve Title"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:236
-msgid "Short description generated."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:240
-msgid "Generate Short Description"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:260
-msgid "Tags applied: "
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:266
-msgid "Generate Product Tags"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:284
-msgid "Categories applied: "
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:290
-msgid "Suggest Categories"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:306
-msgid "Attributes saved. Reload Attributes if they are not visible yet. "
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:312
-msgid "Extract Attributes"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:332
-msgid "Brands applied: "
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:338
-msgid "Suggest Brands"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:356
-msgid "Purchase note saved."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:360
-msgid "Generate Purchase Note"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:381
-msgid "Gallery alt text updated: "
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:387
-msgid "Fill empty gallery alts"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:403
-msgid "SEO meta generated and saved."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:407
-#: block-app/src/wpBlock/seo-panel-extension.jsx:113
-msgid "Generate SEO Meta"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:420
-msgid "Description translated."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:424
-msgid "Translate Description"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:437
-msgid "Short description summarized from content."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:441
-msgid "Summarize to Short Description"
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:457
-msgid "No translation exists."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:459
-msgid "Saved to the existing translation."
-msgstr ""
-
-#: block-app/src/wpBlock/product-ai-panel.jsx:463
-msgid "Save to translation"
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:40
-msgid "Please add a post title first."
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:67
-msgid "SEO meta generated and saved to"
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:72
-msgid "Failed to generate SEO meta."
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:78
-msgid "Network error. Check your AI settings."
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:90
-msgid "AI SEO Assistant"
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:100
-msgid "Focus Keywords (optional)"
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:101
-msgid "Comma-separated keywords to guide SEO meta generation."
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:137
-msgid "SEO Title"
-msgstr ""
-
-#: block-app/src/wpBlock/seo-panel-extension.jsx:150
-msgid "Meta Description"
-msgstr ""
-
-#: block-app/src/wpBlock/text-block-extension.jsx:73
-#: block-app/src/wpBlock/text-block-extension.jsx:79
-msgid "Add content first."
-msgstr ""
-
-#: block-app/src/wpBlock/text-block-extension.jsx:104
-msgid "Content generated."
-msgstr ""
-
-#: block-app/src/wpBlock/text-block-extension.jsx:125
-msgid "AI Content Assistant"
-msgstr ""
-
-#: block-app/src/wpBlock/text-block-extension.jsx:127
-msgid "Action"
-msgstr ""
-
-#: block-app/src/wpBlock/text-block-extension.jsx:130
-msgid "Select action..."
-msgstr ""
-
-#: block-app/src/wpBlock/text-block-extension.jsx:131
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:398
 msgid "Generate"
 msgstr ""
 
-#: block-app/src/wpBlock/text-block-extension.jsx:134
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Few product details are known, so this text is kept short and general. Add attributes or a description for a more specific result."
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:16
+#: assets/js/block-enhancer.js:3
+msgid "Preview"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:17
+#: assets/js/block-enhancer.js:3
+msgid "Edit"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "HTML"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "View"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Formatting"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Bold"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Italic"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Bulleted list"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Restore suggestion"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Edit the suggestion"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "HTML source of the suggestion"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1024
+msgid "Copy"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Copied."
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:17
+msgid "Copying is not available in this browser."
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1038
+#: assets/js/media-alt.js:157
+msgid "Retry"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1043
+#: assets/js/media-alt.js:158
+msgid "Discard"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "SEO suggestions"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:27
+msgid "Applying…"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:27
+#: assets/js/block-enhancer.js:4
+msgid "Apply selected"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Nothing is saved until you apply. Applying replaces these values in your SEO plugin for this item."
+msgstr ""
+
+#. translators: 1: current length, 2: recommended length.
+#: assets/js/app.js:3
+#: assets/js/app.js:18
+msgid "%1$d / about %2$d characters"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "product"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "post"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:18
+msgid "Generate description"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "From the product details"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "From the title"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Improve writing"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Rewrite with instructions"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "How should it be rewritten?"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Into the output language, keeping the formatting"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Translate for a translation"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Review, then save it to the translated item"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
+msgid "Use template"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:3
 msgid "Custom prompt"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27367
-msgid "Are you sure you want to reuse the previous content? This will replace the current content with the previous one."
+#: assets/js/app.js:3
+msgid "What should the AI write?"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27392
-msgid "Choose how you want to generate content"
+#: assets/js/app.js:3
+msgid "Summarize into short description"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27406
-msgid "Enter specific instructions for content generation"
+#: assets/js/app.js:3
+msgid "Summarize into excerpt"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27407
-msgid "e.g., \"Write a professional introduction about our company\""
+#: assets/js/app.js:3
+msgid "Generate short description"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27415
-msgid "Enable Word Count"
+#: assets/js/app.js:3
+msgid "Generate excerpt"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27416
-msgid "Set a specific word count for the generated content"
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Improve title"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27423
-msgid "Word Count"
+#: assets/js/app.js:3
+msgid "Rewrite title with instructions"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27451
-msgid "Generated Content Preview:"
+#: assets/js/app.js:3
+msgid "How should the title change?"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27462
-msgid "Reset Generated to Previous"
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Suggest tags"
 msgstr ""
 
-#: assets/js/block-enhancer.js:27499
-msgid "Reset Settings"
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Suggest categories"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Suggest brands"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Suggest attributes"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Write purchase note"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:18
+msgid "Generate SEO metadata"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:12
+msgid "Create image"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/app.js:12
+msgid "Describe the image"
+msgstr ""
+
+#: assets/js/app.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Fill empty gallery alt text"
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Write or generate a description first."
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Add some content first."
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Enter the product name first."
+msgstr ""
+
+#: assets/js/app.js:3
+msgid "Enter the title first."
+msgstr ""
+
+#. translators: %s: action name, e.g. "Generate description".
+#: assets/js/app.js:4
+msgid "%s…"
+msgstr ""
+
+#: assets/js/app.js:4
+msgid "Suggestion ready for review."
+msgstr ""
+
+#: assets/js/app.js:4
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1168
+#: assets/js/media-alt.js:61
+msgid "Generation failed."
+msgstr ""
+
+#: assets/js/app.js:4
+msgid "The translation helper did not load. Reload the page and try again."
+msgstr ""
+
+#: assets/js/app.js:4
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Some fields could not be generated. Review the others, or retry."
+msgstr ""
+
+#: assets/js/app.js:4
+msgid "Add gallery images first."
+msgstr ""
+
+#. translators: 1: images given alt text, 2: images skipped because they already had alt text.
+#: assets/js/app.js:4
+msgid "Alt text saved for %1$d image(s). %2$d already had alt text and were not changed."
+msgstr ""
+
+#: assets/js/app.js:4
+msgid "All gallery images already have alt text. Nothing was changed."
+msgstr ""
+
+#: assets/js/app.js:4
+#: assets/js/field-assistant.js:1130
+msgid "Cancelled."
+msgstr ""
+
+#. translators: %s: "product" or "post".
+#: assets/js/app.js:5
+msgid "Added below the current description. Update the %s to save it, or undo in the editor."
+msgstr ""
+
+#. translators: %s: "product" or "post".
+#: assets/js/app.js:6
+msgid "Description updated. Update the %s to save it, or undo in the editor."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "The description editor was not found on this screen."
+msgstr ""
+
+#. translators: %s: language name.
+#: assets/js/app.js:6
+msgid "Saved to the %s translation. Its title and short description were not changed."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "No translation exists yet."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "The translation was not saved."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "Save this item first."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "Short description updated. Update the product to save it."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "Excerpt updated. Update the post to save it."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "The short description editor was not found on this screen."
+msgstr ""
+
+#: assets/js/app.js:6
+msgid "The title field was not found on this screen."
+msgstr ""
+
+#. translators: %s: "product" or "post".
+#: assets/js/app.js:7
+msgid "Title updated. Update the %s to save it."
+msgstr ""
+
+#: assets/js/app.js:7
+msgid "Purchase note filled in on the Advanced tab. Update the product to save it."
+msgstr ""
+
+#: assets/js/app.js:7
+msgid "The purchase note field (Advanced tab) was not found on this screen."
+msgstr ""
+
+#. translators: %d: number of tags.
+#: assets/js/app.js:8
+msgid "%d tag added. Existing tags were kept. Update to save."
+msgid_plural "%d tags added. Existing tags were kept. Update to save."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:8
+msgid "The tags box was not found on this screen."
+msgstr ""
+
+#. translators: %d: number of terms.
+#: assets/js/app.js:9
+msgid "%d term ticked. Existing selections were kept. Update to save."
+msgid_plural "%d terms ticked. Existing selections were kept. Update to save."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated names.
+#: assets/js/app.js:9
+msgid "Created: %s."
+msgstr ""
+
+#. translators: %s: comma-separated names.
+#: assets/js/app.js:9
+msgid "Skipped (you cannot create new terms): %s."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The box for these terms was not found on this screen."
+msgstr ""
+
+#. translators: %s: comma-separated names.
+#: assets/js/app.js:9
+msgid "None of these exist yet, and you are not allowed to create new ones: %s"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Nothing to add."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The terms could not be added."
+msgstr ""
+
+#. translators: %s: comma-separated attribute names.
+#: assets/js/app.js:9
+msgid "Attributes added. Already present and not changed: %s. Update the product to save."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Attributes added on the Attributes tab. Update the product to save."
+msgstr ""
+
+#. translators: %s: comma-separated attribute names.
+#: assets/js/app.js:9
+msgid "These attributes already exist on the product and were not changed: %s"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The product attributes box was not found on this screen."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Save the item as a draft first, then apply."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "meta description"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "focus keyword"
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "Saved: %s."
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "Not saved: %s."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+msgid "The SEO values were not saved."
+msgstr ""
+
+#. translators: %s: field name, e.g. "description".
+#: assets/js/app.js:9
+msgid "The %s was changed after this suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#. translators: %s: field name, e.g. "description".
+#: assets/js/app.js:9
+msgid "Replace the current %s with this text? You can undo it in the editor (Ctrl+Z) or leave without saving."
+msgstr ""
+
+#. translators: %s: field name, e.g. "description".
+#: assets/js/app.js:9
+msgid "The %s is no longer empty. Replace it with this text?"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Suggestion discarded. Nothing was changed."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "description"
+msgstr ""
+
+#. translators: %s: language name.
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Save to %s translation"
+msgstr ""
+
+#. translators: %s: language name.
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Replace the description of the %s translation with this text? Its title and short description are not changed."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1030
+#: assets/js/media-alt.js:156
+msgid "Insert"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1032
+msgid "Add below"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1010
+#: assets/js/field-assistant.js:1014
+#: assets/js/field-assistant.js:1033
+#: assets/js/field-assistant.js:1035
+#: assets/js/media-alt.js:156
+#: assets/js/media-alt.js:193
+msgid "Replace"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1023
+msgid "Replace with translation"
+msgstr ""
+
+#. translators: %s: language name.
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Translation (%s)"
+msgstr ""
+
+#. translators: %s: template name.
+#: assets/js/app.js:9
+msgid "Suggestion from “%s”"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:954
+#: assets/js/field-assistant.js:960
+msgid "AI suggestion"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:3
+#: assets/js/field-assistant.js:1047
+#: assets/js/media-alt.js:166
+msgid "Nothing has been changed yet."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "short description"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "excerpt"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Suggested title"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Use this title"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The title was changed after this suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "purchase note"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Suggested tags"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Add selected tags"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Existing tags are kept."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "No tags were suggested."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Suggested brands"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Suggested categories"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Add selected brands"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Add selected categories"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Existing selections are kept. New terms are created only if you are allowed to create them."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Nothing was suggested."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "Suggested attributes"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Add selected attributes"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Attributes that already exist on the product are not changed."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "No attributes were suggested."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Created image"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Saved to the Media Library. Set it as the product or featured image from the image box."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The image was not saved."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Close"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Missing"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Short"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Filled"
+msgstr ""
+
+#. translators: 1: characters in the description, 2: characters for a full description.
+#: assets/js/app.js:9
+msgid "%1$d of %2$d characters"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+msgid "SEO title and description"
+msgstr ""
+
+#. translators: %d: number of product fields that are missing or short.
+#: assets/js/app.js:9
+msgid "%d field to fill"
+msgid_plural "%d fields to fill"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:9
+msgid "Content filled"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Product content (unsaved changes)"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Product content"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "unsaved changes"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "This product"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "This post"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/block-enhancer.js:4
+msgid "SEO and images"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:157
+#: assets/js/field-assistant.js:166
+msgid "Write with AI"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "More AI tools"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "AI writing tools"
+msgstr ""
+
+#. translators: %s: model ID.
+#: assets/js/app.js:9
+msgid "%s (saved)"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Connection failed"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Changed: not tested yet"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:11
+msgid "Connected"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:11
+msgid "Saved, not tested"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:11
+msgid "Not connected"
+msgstr ""
+
+#. translators: %s: provider name.
+#: assets/js/app.js:9
+msgid "Check that you copied the whole key from your %s account, without spaces."
+msgstr ""
+
+#. translators: %s: provider name.
+#: assets/js/app.js:9
+msgid "Add credit or a payment method in your %s account, then test again."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Choose another model, then test again."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The provider is limiting requests. Wait a minute, then test again."
+msgstr ""
+
+#. translators: %s: provider name.
+#: assets/js/app.js:9
+msgid "The key works but cannot use this model or feature. Check the key's permissions or project in your %s account, or choose another model."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The provider is temporarily unavailable. Try again in a few minutes."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Your server could not reach the provider. Try again; if it keeps failing, ask your host whether outgoing connections are blocked."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:11
+msgid "Provider"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "API key"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+#: assets/js/app.js:25
+msgid "Hide"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "Show"
+msgstr ""
+
+#. translators: %s: provider name.
+#: assets/js/app.js:9
+msgid "Get an API key from %s"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Pricing and any free usage are set by the provider."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "A saved key is shown masked and never sent back to the browser."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:11
+msgid "Model"
+msgstr ""
+
+#. translators: %s: model name.
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "%s (recommended)"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "Refresh models"
+msgstr ""
+
+#. translators: 1: model ID, 2: provider name.
+#: assets/js/app.js:9
+msgid "\"%1$s\" is not in the current %2$s model list and may have been retired. Choose another model, then test the connection."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Saved and connected."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "Connection failed. Nothing was saved."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "The request failed. Nothing was saved."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Testing connection…"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Save & test connection"
+msgstr ""
+
+#. translators: %s: date and time of the last successful test.
+#: assets/js/app.js:9
+msgid "Last tested %s"
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "Remove key"
+msgstr ""
+
+#. translators: %s: provider name.
+#: assets/js/app.js:9
+msgid "Sends one short test request to %s, which may use a small amount of your provider credit. Settings are saved only if the test succeeds; otherwise your current configuration stays as it is."
+msgstr ""
+
+#. translators: %s: provider name.
+#: assets/js/app.js:9
+msgid "Remove the saved %s API key? AI features that use it stop working until you save a working key again."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "Key removed."
+msgstr ""
+
+#: assets/js/app.js:9
+#: assets/js/app.js:12
+msgid "Could not remove the key."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Could not load the Content Overview."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Content Overview"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Products without a description"
+msgstr ""
+
+#. translators: %s: number of characters.
+#: assets/js/app.js:9
+msgid "Descriptions shorter than %s characters"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Products without a short description"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Products without an SEO title or meta description"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Product images without alt text"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Counts of product content that is missing or short. They are calculated only when you ask, in batches, without any AI request."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The last scan did not finish. Run it again."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Products have changed since these counts were calculated. Refresh to update them."
+msgstr ""
+
+#. translators: 1: products checked, 2: total products.
+#: assets/js/app.js:9
+msgid "The last check stopped after %1$s of %2$s products, for example because the page was closed. Continue it to finish the counts."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "The last check stopped before it finished. Continue it to finish the counts."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "No counts yet. Scanning reads your products in batches of 500 and may take a moment on large stores."
+msgstr ""
+
+#. translators: 1: products checked, 2: total products.
+#: assets/js/app.js:9
+msgid "Checked %1$s of %2$s products…"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Starting…"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "There are no products to check yet."
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Product content counts"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "Not checked: no supported SEO plugin is active."
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: assets/js/app.js:9
+msgid "Checked in %s"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "View images"
+msgstr ""
+
+#: assets/js/app.js:9
+msgid "View products"
+msgstr ""
+
+#. translators: %s: number of products (at most 20).
+#: assets/js/app.js:10
+msgid "Bulk Fill %s product"
+msgid_plural "Bulk Fill first %s products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:10
+msgid "None"
+msgstr ""
+
+#. translators: 1: number of products, 2: number of images, 3: date and time.
+#: assets/js/app.js:11
+msgid "%1$s products and %2$s images checked · calculated %3$s"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "The scan stopped. The previous result is not complete."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Continue checking"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Refresh counts"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Check product content"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Open your products"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Edit a product and choose “Write with AI” above the description."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Open your posts"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Edit a post and use the AI tools in the editor sidebar or above the content."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Fill empty product content in bulk"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Generate missing descriptions, tags and SEO for up to 20 products, then review before applying."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Set your writing preferences"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Default tone and output language for every editor."
+msgstr ""
+
+#: assets/js/app.js:11
+#: assets/js/app.js:12
+msgid "Could not load the settings."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Connect your AI provider"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Use your own API key to generate and review content inside WordPress. Nothing is written to your site until you apply it."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Skip setup for now"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "How it works"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Connect your provider."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Open a product or post."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Open a post or page."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Review the suggestion, then apply it."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Billing and privacy"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Your provider bills your own account for each request; this plugin adds no fees. When you generate, the text you work on (such as a product name or description) is sent to the provider you choose, under its privacy terms."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "You are connected"
+msgstr ""
+
+#. translators: %s: model ID.
+#: assets/js/app.js:11
+msgid "Generation will use %s. You can change it at any time in Settings."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "You can change the provider at any time in Settings."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Connect a provider"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "No AI provider is connected yet, so AI tools in the editors cannot generate content."
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "AI provider"
+msgstr ""
+
+#: assets/js/app.js:11
+#: assets/js/app.js:21
+msgid "Change"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Connection"
+msgstr ""
+
+#. translators: %s: date and time.
+#: assets/js/app.js:11
+msgid "Tested %s"
+msgstr ""
+
+#: assets/js/app.js:11
+#: assets/js/app.js:17
+msgid "Images"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Not set up"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "Usage"
+msgstr ""
+
+#: assets/js/app.js:11
+msgid "View usage log"
+msgstr ""
+
+#: assets/js/app.js:11
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "Today"
+msgstr ""
+
+#. translators: 1: requests today, 2: daily limit.
+#: assets/js/app.js:11
+msgid "%1$s of %2$s requests"
+msgstr ""
+
+#. translators: %d: percentage of the daily limit used.
+#: assets/js/app.js:12
+msgid "%d%% of the daily limit used"
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "This month"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Daily limit"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "No limit"
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:17
+msgid "Auto SEO on publish"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "On"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Off"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Counts requests sent from this site. Your provider’s dashboard shows actual billing."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Shortcuts"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Open a product and choose “Write with AI”."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Posts"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Open a post to use the AI tools in the editor."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Fill empty product fields for up to 20 products at once."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Create images and save them to the Media Library."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Reusable prompts for descriptions, posts and SEO."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Provider, writing preferences, SEO and limits."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "AI Provider"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Image Generation"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Writing Preferences"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "SEO Integration"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Usage & Limits"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Writing preferences were reset to their defaults. Tone and language were not changed."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The writing preferences were not reset."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Saved."
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "Usage statistics were reset."
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "Could not reset the usage statistics."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Settings saved. Your AI provider changes were not saved: use “Save & test connection” in AI Provider to save them."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The settings were not saved."
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:16
+msgid "Saving…"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Save changes"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "No unsaved changes."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "You have unsaved changes."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Settings sections"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Section"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Loading settings…"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Used by the Image Generator and the image tools in the editors. Images are billed per image by the provider."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Open the Image Generator"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Image provider"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "OpenAI GPT Image (uses your OpenAI key)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "FLUX by Together.ai (separate key)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Together.ai API key"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Testing…"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Save & test key"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Get an API key from Together.ai"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The key is saved only if its test succeeds."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Remove the saved Together.ai key? Image generation with FLUX stops until you save a working key again."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Image model"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The selected model is not in the provider’s current list and may have been retired. Choose another model and save."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Default size"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Default quality"
+msgstr ""
+
+#. translators: 1: characters used, 2: maximum characters.
+#: assets/js/app.js:12
+msgid "%1$d / %2$d"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Defaults for every editor. You can still change the tone and language for a single generation; that does not change these defaults."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Default tone"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Description length"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Default (medium)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Short (about 60–100 words)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Medium (about 120–200 words)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Long (about 250–400 words)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "AI output language"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Automatic (recommended)"
+msgstr ""
+
+#. translators: %s: site language name.
+#: assets/js/app.js:12
+msgid "Automatic writes in the language of the item being edited when Polylang or WPML knows it, otherwise in the site language (%s). The admin interface language is not used. Translations keep the meaning of the original text."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Audience"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "For example: home cooks who want durable kitchen tools"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Brand voice and advanced options"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Store or brand name"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "For example: warm and plain-spoken; short sentences; no slang"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Words and phrases to avoid"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Separate with commas, for example: cheap, best ever"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Extra instructions"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "These are guidance for style only. They never override accuracy: the AI is told to use only the product details and to leave out anything that is not stated. Titles and SEO use only the store name, the audience and the words to avoid; tags, categories, brands and attributes use none of these."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "What is sent to your AI provider"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "For each generation, only what the task needs:"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The product or post name, type, categories, tags and brand."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Visible product attributes, variation options (for a variation, only its own values), weight and dimensions."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The current description or short description, shortened when long, and any unsaved text you are editing."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The tone, the output language and the writing preferences above."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Never sent by default: prices, SKUs, stock, purchase notes, customer or order data, hidden attributes, private custom fields and API keys of other services. Images are sent only when you generate alt text from an image."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Manage prompt templates"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Clear the audience, length, brand voice and the other options above? Tone and language are not changed."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Reset preferences"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Reset writing preferences to defaults"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Where reviewed SEO titles, meta descriptions and focus keywords are saved."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Detected SEO plugins"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "None. SEO values are saved as standard post meta."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Save SEO values to"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Detected SEO plugin (recommended)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Standard post meta"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Generate missing SEO meta when content is published"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Runs in the background after publishing, only when the SEO title and description are empty and the publishing user may use AI. One request per item; it counts toward the daily limit."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "A daily cap on AI requests from this site, to keep provider costs predictable."
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "All time"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "View the usage log"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Daily request limit"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Requests per day for the whole site. 0 means no limit."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Allow Contributors to use AI"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Allow Contributors to generate AI content using this site’s configured AI provider and usage allowance."
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "Reset all usage statistics? This also resets today’s count toward the daily limit. It cannot be undone."
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "Reset statistics"
+msgstr ""
+
+#: assets/js/app.js:12
+#: assets/js/app.js:18
+msgid "Reset usage statistics"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Keep settings and custom templates when the plugin is deleted"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "API keys and the usage log are always removed when the plugin is deleted. Content and SEO values written to your posts and products are never removed."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The provider and model used for all text generation. You pay the provider directly for what you use."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Default from Settings"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Create an image"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Images are billed per image by your provider."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Image settings"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "For example: a ceramic coffee mug on a light oak table, soft morning light"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The prompt could not be improved."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Improving…"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Improve prompt"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Style"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "No specific style"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Photorealistic"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Product photo (white background)"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Digital art"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Minimalist / flat"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Watercolor"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Sketch"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Oil painting"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Cinematic"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "3D render"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Quality"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Applies to OpenAI GPT Image."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Save to the Media Library"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Describe the image you want first."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Image created and saved to the Media Library."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Image created. It is not saved yet: download it to keep it."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The image was not created."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Creating the image. This can take up to a minute…"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Generation cancelled."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Created in this session"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Open in Media Library"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Download"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Images you create appear here."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "The preview could not be made."
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Template preview"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Filling in the variables…"
+msgstr ""
+
+#: assets/js/app.js:12
+msgid "Filled in with a made-up sample product. No AI request was sent."
+msgstr ""
+
+#. translators: %s: product or post title.
+#: assets/js/app.js:12
+msgid "Filled in from “%s”. No AI request was sent."
+msgstr ""
+
+#. translators: %s: list of variable names.
+#: assets/js/app.js:13
+msgid "Unknown variables are removed when the template is used: %s"
+msgstr ""
+
+#. translators: %s: list of variable names.
+#: assets/js/app.js:14
+msgid "Empty for this item, so left out: %s"
+msgstr ""
+
+#. translators: %s: number of characters.
+#: assets/js/app.js:14
+msgid "Full request sent to the provider (%s characters)"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Close preview"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Product"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Any content"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Edit template"
+msgstr ""
+
+#: assets/js/app.js:14
+#: assets/js/app.js:17
+msgid "New template"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Name"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Used for"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Short description (optional)"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Prompt"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Insert variable"
+msgstr ""
+
+#: assets/js/app.js:14
+msgid "Write the instruction in plain words. Variables such as {{product_name}} are filled in from the item being edited; empty ones are left out. Product facts and your writing preferences are always attached, so you do not need to repeat them."
+msgstr ""
+
+#. translators: %s: list of variable names.
+#: assets/js/app.js:15
+msgid "Not a known variable, so it will be removed when used: %s"
+msgstr ""
+
+#. translators: %s: list of variable names.
+#: assets/js/app.js:16
+msgid "Only filled in for products: %s"
+msgstr ""
+
+#: assets/js/app.js:16
+msgid "Save template"
+msgstr ""
+
+#: assets/js/app.js:16
+msgid "Could not load the templates."
+msgstr ""
+
+#. translators: 1: confirmation, 2: list of variable names.
+#: assets/js/app.js:17
+msgid "%1$s These variables are not known and will be removed when it is used: %2$s"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Template saved."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "The template was not saved."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Enter a name and a prompt."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Prompt templates"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Reusable prompts. In the editors, choose “Write with AI”, then “Use template”. Select a name to preview it."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Search templates"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Filter by use"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "All uses"
+msgstr ""
+
+#. translators: %d: number of templates shown.
+#: assets/js/app.js:17
+msgid "%d template"
+msgid_plural "%d templates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:17
+msgid "Loading templates…"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Duplicate"
+msgstr ""
+
+#. translators: %s: template name.
+#: assets/js/app.js:17
+msgid "Copy of %s"
+msgstr ""
+
+#. translators: %s: template name.
+#: assets/js/app.js:17
+msgid "Duplicated “%s”. The copy is listed as a custom template."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "The template was not duplicated."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Copy prompt"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Prompt copied."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Delete"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Restore original"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Custom"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Edited"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Built-in"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Unknown variable"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Actions"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "With a sample product"
+msgstr ""
+
+#. translators: %s: template name.
+#: assets/js/app.js:17
+msgid "Delete the template “%s”?"
+msgstr ""
+
+#. translators: %s: template name.
+#: assets/js/app.js:17
+msgid "Discard your changes to “%s” and restore the original?"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "The original template was restored."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Template deleted."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "The template was not deleted."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "No templates match"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "No templates yet"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Try another search or use."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Create a template to reuse a prompt in the editors."
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Descriptions and text"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Short descriptions"
+msgstr ""
+
+#: assets/js/app.js:17
+#: assets/js/block-enhancer.js:4
+msgid "SEO meta"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Alt text and captions"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Chat"
+msgstr ""
+
+#: assets/js/app.js:17
+msgid "Improvements"
+msgstr ""
+
+#. translators: 1: input tokens, 2: output tokens.
+#: assets/js/app.js:17
+msgid "%1$s in · %2$s out"
+msgstr ""
+
+#. translators: %s: number of requests.
+#: assets/js/app.js:18
+msgid "%s request not reported"
+msgid_plural "%s requests not reported"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:18
+msgid "The provider did not report token counts."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Could not load the usage log."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Loading usage…"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Usage log"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "AI requests sent from this site, counted locally. Your provider’s dashboard shows what you are billed."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "No usage yet"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Requests appear here after you generate content in the editors, Bulk Fill or the Image Generator."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Tokens this month"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Token counts are the numbers your provider returned with each text request; requests without them are shown as not reported and are not estimated. Images and failed requests have no token counts. No prompts or generated text are stored here."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "By type"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Type"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Requests"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Last 30 days"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Date"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Tokens"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Details"
+msgstr ""
+
+#: assets/js/app.js:18
+#: assets/js/block-enhancer.js:4
+msgid "Improve description"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Add a description first, or choose “Generate description”."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Enter the name first."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "The description was changed after this suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Replace the current description with this text?"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Description updated. Click Update to save it."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "The description field was not found on this screen."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Save the term first, then apply."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Not generated"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Queued"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Generating…"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Ready to review"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Partly generated"
+msgstr ""
+
+#: assets/js/app.js:18
+#: assets/js/app.js:26
+msgid "Failed"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Stopped"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Nothing to fill"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Skipped: no product name"
+msgstr ""
+
+#: assets/js/app.js:18
+#: assets/js/app.js:26
+msgid "Applied"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Needs attention"
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/app.js:18
+msgid "Applied: %s."
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/app.js:18
+msgid "Kept the existing value: %s."
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/app.js:18
+msgid "Not applied because the product changed after it was checked: %s. Compare it with the current text and tick it again only if you still want to replace it."
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/app.js:18
+msgid "Could not be saved: %s."
+msgstr ""
+
+#. translators: %s: field name.
+#: assets/js/app.js:18
+msgid "%s: replace the newer text with this suggestion"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Description (replaces the current short text)"
+msgstr ""
+
+#. translators: %s: field name.
+#: assets/js/app.js:18
+msgid "%s, separated by commas"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Current text and suggestion"
+msgstr ""
+
+#. translators: %s: field name.
+#: assets/js/app.js:18
+msgid "The %s changed after it was checked, so it was not replaced. Compare the current text with the suggestion; tick the box only if the suggestion should replace it."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Current"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "(empty)"
+msgstr ""
+
+#. translators: %s: start of the current description.
+#: assets/js/app.js:18
+msgid "Current: %s"
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "The selected products could not be loaded."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "No SEO values were returned."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Generation stopped. Finished results are kept."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Generation finished. Review the suggestions, then apply the ones you want."
+msgstr ""
+
+#: assets/js/app.js:18
+msgid "Fill empty product content in one pass"
+msgstr ""
+
+#. translators: %d: maximum number of products.
+#: assets/js/app.js:19
+msgid "Select up to %d products in Products, then choose Bulk actions → “AI fill empty content”. Only empty fields are filled, and nothing is saved until you review and apply it."
+msgstr ""
+
+#: assets/js/app.js:19
+msgid "Go to Products"
+msgstr ""
+
+#: assets/js/app.js:19
+msgid "Checking the selected products…"
+msgstr ""
+
+#. translators: 1: maximum number of products, 2: number of products not loaded.
+#: assets/js/app.js:20
+msgid "Bulk Fill handles up to %1$d products at a time. %2$d selected product was not loaded: select it in a second batch."
+msgid_plural "Bulk Fill handles up to %1$d products at a time. %2$d selected products were not loaded: select them in a second batch."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of products.
+#: assets/js/app.js:21
+msgid "%d selected item is not a product you can edit, so it is not listed."
+msgid_plural "%d selected items are not products you can edit, so they are not listed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:21
+msgid "Bulk Fill counts"
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "Selected"
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "With fields to fill"
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "Generated"
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "Awaiting review"
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "Fields to fill when empty"
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "Each suggestion uses the product’s saved details (name, attributes, categories, brand and description). Images are not generated here. A short description is expanded from its own text and replaces it only if you tick it. Each field is one request to your AI provider."
+msgstr ""
+
+#: assets/js/app.js:21
+msgid "Settings:"
+msgstr ""
+
+#. translators: %d: number of products.
+#: assets/js/app.js:22
+msgid "Generate for %d product"
+msgid_plural "Generate for %d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:22
+msgid "Every selected product with empty fields has suggestions. Review them below."
+msgstr ""
+
+#: assets/js/app.js:22
+msgid "None of the selected products has an empty field of the kinds chosen above."
+msgstr ""
+
+#. translators: %d: number of products.
+#: assets/js/app.js:23
+msgid "Retry %d product"
+msgid_plural "Retry %d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of products.
+#: assets/js/app.js:24
+msgid "%d product has no name and is skipped."
+msgid_plural "%d products have no name and are skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:24
+msgid "Generation progress"
+msgstr ""
+
+#. translators: 1: products finished, 2: products in this run, 3: product name.
+#: assets/js/app.js:25
+msgid "%1$d of %2$d done. Now: %3$s"
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "Products finished"
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "Stop after the current field? Finished results are kept."
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "Stop remaining"
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "(no name)"
+msgstr ""
+
+#. translators: %s: product SKU.
+#: assets/js/app.js:25
+msgid "SKU: %s"
+msgstr ""
+
+#. translators: %s: comma-separated list of fields that are empty or short.
+#: assets/js/app.js:25
+#: assets/js/block-enhancer.js:4
+msgid "To fill: %s"
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "Description (short)"
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "No empty fields"
+msgstr ""
+
+#: assets/js/app.js:25
+msgid "Review"
+msgstr ""
+
+#. translators: 1: number of fields, 2: number of products.
+#: assets/js/app.js:26
+msgid "%1$d field selected across %2$d product."
+msgid_plural "%1$d fields selected across %2$d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/app.js:26
+msgid "Skipped (kept existing)"
+msgstr ""
+
+#: assets/js/app.js:26
+msgid "Conflicts"
+msgstr ""
+
+#: assets/js/app.js:26
+msgid "The product could not be updated."
+msgstr ""
+
+#. translators: 1: number of fields written, 2: number of products.
+#: assets/js/app.js:27
+msgid "%1$d field applied across %2$d product."
+msgid_plural "%1$d fields applied across %2$d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Confirm"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Continue"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Error generating content."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+msgid "The text could not be converted to blocks. Nothing was changed."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Paragraph replaced. Undo with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Replace the text of this paragraph? You can undo it with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "This paragraph was edited after the suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "AI Content Generator"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Generation Type"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Select type..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Generate from post title"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Improve existing content"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Improve with custom prompt"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Custom Prompt"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Enter your instructions..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Select template..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Limit Word Count"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Max Words"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+msgid "Generating..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Generate Content"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Inserted below this paragraph. Undo with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Replace the current paragraph with the text it had before the last AI change?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Restore"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Reuse Previous Content"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Clear this paragraph and its AI settings? You can undo it with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Clear"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Reset All"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Add content first."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+#: assets/js/block-enhancer.js:4
+msgid "The translation helper did not load. Reload the editor."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "The text is not a single list. Nothing was changed."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Block updated. Undo with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "AI Content Assistant"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Action"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Select action..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Replace block text"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "This block was edited after the suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Please add a post title first."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "Failed to generate SEO meta."
+msgstr ""
+
+#: assets/js/block-enhancer.js:3
+msgid "AI SEO Assistant"
+msgstr ""
+
+#. translators: %s: names of detected SEO plugins.
+#: assets/js/block-enhancer.js:4
+msgid "Saves to: %s"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Focus Keywords (optional)"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Comma-separated keywords to guide SEO meta generation."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "e.g. wireless headphones, noise cancelling"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Generate SEO Meta"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Include SEO title"
+msgstr ""
+
+#. translators: %d: number of characters.
+#: assets/js/block-enhancer.js:4
+msgid "%d characters. About 60 or fewer is best."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Include meta description"
+msgstr ""
+
+#. translators: %d: number of characters.
+#: assets/js/block-enhancer.js:4
+msgid "%d characters. About 120 to 160 is best."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Include focus keyword"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Could not apply the SEO meta."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Applying..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Apply saves the selected values to your SEO plugin right away and replaces its current values for this post."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "AI Featured Image"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Image Prompt"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Describe the image you want to generate."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "e.g., Professional product photo on white background..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Auto-fill from post title"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Style Preset"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Save to Media Library"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Set as Featured Image"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Please enter an image prompt."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Image generated and set as Featured Image!"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Image generated and saved to Media Library!"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Image generated!"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Failed to generate image."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Network error. Check your image generation settings."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Generate Image"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "AI Generated"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "View in Media Library"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Caption updated. It is saved with the post. Undo with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Alt text updated. It is saved with the post. Undo with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "AI alt text needs an image from the Media Library. Images inserted from a URL cannot be read."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Looking at the image..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write alt text"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write caption"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+#: assets/js/media-alt.js:148
+#: assets/js/media-alt.js:150
+msgid "Suggested caption"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+#: assets/js/media-alt.js:148
+#: assets/js/media-alt.js:150
+msgid "Suggested alt text"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "This field was edited after the suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+#: assets/js/media-alt.js:161
+msgid "Current:"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Add tags"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Add categories"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Add brands"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "tags"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "categories"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Please add a product title first."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "The description was edited after this suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Replace the whole product description with this text? You can undo it with Ctrl+Z."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Description replaced. Undo with Ctrl+Z, or save the product to keep it."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Short description updated. Save the product to keep it."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Replace the current short description?"
+msgstr ""
+
+#. translators: %s: comma-separated attribute names.
+#: assets/js/block-enhancer.js:4
+msgid "Attributes added to the Product data box: %s. Save the product to keep them."
+msgstr ""
+
+#. translators: %s: comma-separated attribute names.
+#: assets/js/block-enhancer.js:4
+msgid "These attributes already exist and were not changed: %s"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Attributes saved to the product."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "The attributes could not be saved."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "The Product data box is not on this screen, so the attributes will be saved to the product now. Existing attributes are not changed. Continue?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Save attributes"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Replace the existing purchase note?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Purchase note filled in (Product data → Advanced). Save the product to keep it."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "The product already has a purchase note, so it was not replaced."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Purchase note saved."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Could not save the purchase note."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "The purchase note field is not on this screen, so the note will be saved to the product now. Continue?"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Save note"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "No translation exists."
+msgstr ""
+
+#. translators: %s: language name.
+#: assets/js/block-enhancer.js:4
+msgid "Saved to the %s translation."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Could not save the translation."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Save to translation"
+msgstr ""
+
+#. translators: %d: number of images.
+#: assets/js/block-enhancer.js:4
+msgid "Alt text saved for %d gallery image."
+msgid_plural "Alt text saved for %d gallery images."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write a new description"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write description"
+msgstr ""
+
+#. translators: %s: language name.
+#: assets/js/block-enhancer.js:4
+msgid "Translate into %s"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Short text"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write short description"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Summarize description as short description"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Organize"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Extract attributes"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write SEO title and description"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Generate and save alt text for gallery images that have none? Images that already have alt text are skipped."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Fill alt text"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "AI Product Assistant"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:869
+msgid "Writing…"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Suggested description"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Added below the current description. Your existing blocks were kept."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+#: assets/js/field-assistant.js:1026
+msgid "Copied to the clipboard."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Replace title"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Suggested short description"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Suggested purchase note"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Use as purchase note"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Title updated. Undo with Ctrl+Z, or save the product to keep it."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Separated by commas"
+msgstr ""
+
+#. translators: %s: comma-separated term names.
+#: assets/js/block-enhancer.js:4
+msgid "These terms do not exist and you cannot create new ones: %s"
+msgstr ""
+
+#. translators: %s: comma-separated term names.
+#: assets/js/block-enhancer.js:4
+msgid "Added: %s. Existing terms were kept. Save the product to keep them."
+msgstr ""
+
+#. translators: %s: comma-separated term names.
+#: assets/js/block-enhancer.js:4
+msgid "New terms created: %s."
+msgstr ""
+
+#. translators: %s: comma-separated term names.
+#: assets/js/block-enhancer.js:4
+msgid "Skipped (cannot create): %s."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Could not add the terms."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Existing terms are kept. Nothing has been changed yet."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "One per line: Name: value | value"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Add attributes"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Existing attributes are not changed. Nothing has been changed yet."
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/js/block-enhancer.js:4
+msgid "SEO meta saved: %s."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Apply saves the selected values to your SEO plugin right away."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Options: tone, language, template"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Write with template"
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Choose a translation..."
+msgstr ""
+
+#: assets/js/block-enhancer.js:4
+msgid "Translate for this translation"
+msgstr ""
+
+#: assets/js/field-assistant.js:115
+msgid "Write"
+msgstr ""
+
+#. translators: %s: field name.
+#: assets/js/field-assistant.js:160
+msgid "Write with AI: %s"
+msgstr ""
+
+#: assets/js/field-assistant.js:177
+msgid "Write new text"
+msgstr ""
+
+#: assets/js/field-assistant.js:331
+#: assets/js/field-assistant.js:1060
+msgid "Click the Elementor text field you want to work on first."
+msgstr ""
+
+#: assets/js/field-assistant.js:336
+#: assets/js/field-assistant.js:1066
+msgid "Add some text to this field first."
+msgstr ""
+
+#. translators: 1: action such as Write or Improve, 2: field name.
+#: assets/js/field-assistant.js:348
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: assets/js/field-assistant.js:357
+msgid "Translate into"
+msgstr ""
+
+#: assets/js/field-assistant.js:378
+msgid "Add instructions (optional)"
+msgstr ""
+
+#: assets/js/field-assistant.js:381
+msgid "Instructions for the AI"
+msgstr ""
+
+#: assets/js/field-assistant.js:382
+msgid "For example: mention free returns, keep it under 40 words."
+msgstr ""
+
+#. translators: %s: name of the Elementor field the AI will write to.
+#: assets/js/field-assistant.js:768
+msgid "Field: %s"
+msgstr ""
+
+#: assets/js/field-assistant.js:769
+#: assets/js/field-assistant.js:1307
+msgid "selected field"
+msgstr ""
+
+#: assets/js/field-assistant.js:969
+#: assets/js/media-alt.js:153
+msgid "Edit the suggestion before using it"
+msgstr ""
+
+#: assets/js/field-assistant.js:985
+msgid "The Elementor field this text was written for is no longer open. Open that element again, or discard the text."
+msgstr ""
+
+#: assets/js/field-assistant.js:986
+msgid "Could not write to the field."
+msgstr ""
+
+#: assets/js/field-assistant.js:993
+msgid "Done. Save to keep it."
+msgstr ""
+
+#: assets/js/field-assistant.js:1004
+msgid "Added. Save to keep it."
+msgstr ""
+
+#: assets/js/field-assistant.js:1010
+#: assets/js/media-alt.js:193
+msgid "This field was changed after the suggestion was requested. Replace it anyway?"
+msgstr ""
+
+#: assets/js/field-assistant.js:1014
+msgid "Replace the current text of this field?"
+msgstr ""
+
+#: assets/js/field-assistant.js:1026
+msgid "Copy failed. Select the text and copy it."
+msgstr ""
+
+#: assets/js/field-assistant.js:1044
+#: assets/js/media-alt.js:205
+msgid "Discarded. Nothing changed."
+msgstr ""
+
+#: assets/js/field-assistant.js:1097
+msgid "The translation helper did not load. Reload the page."
+msgstr ""
+
+#: assets/js/field-assistant.js:1158
+msgid "You do not have permission to use AI writing here."
+msgstr ""
+
+#: assets/js/field-assistant.js:1192
+#: assets/js/media-alt.js:235
+msgid "Network error. Check your connection and try again."
+msgstr ""
+
+#: assets/js/field-assistant.js:1251
+msgid "variation description"
+msgstr ""
+
+#: assets/js/field-assistant.js:1268
+msgid "product tab title"
+msgstr ""
+
+#: assets/js/field-assistant.js:1279
+msgid "product tab content"
+msgstr ""
+
+#: assets/js/field-assistant.js:1304
+msgid "AI writing"
+msgstr ""
+
+#: assets/js/field-assistant.js:1305
+msgid "Click a text field below, then choose Write with AI."
+msgstr ""
+
+#: assets/js/media-alt.js:175
+msgid "The field was not found on this screen. Copy the text instead."
+msgstr ""
+
+#: assets/js/media-alt.js:181
+msgid "Updated. Click Update to save the image."
+msgstr ""
+
+#: assets/js/media-alt.js:182
+msgid "Updated and saved with the image."
+msgstr ""
+
+#: assets/js/media-alt.js:224
+msgid "Looking at the image…"
 msgstr ""

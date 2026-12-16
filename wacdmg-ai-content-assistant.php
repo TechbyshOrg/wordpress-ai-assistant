@@ -3,9 +3,8 @@
  * Plugin Name: AI Product Descriptions & SEO Meta for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/wacdmg-ai-content-assistant/
  * Description: Write WooCommerce product descriptions, SEO meta, and image alt text with AI. Use your own ChatGPT, Claude, or Gemini API key.
- * Version: 2.1.1
+ * Version: 2.2.0
  * Requires at least: 6.0
- * Tested up to: 7.1
  * Requires PHP: 7.4
  * WC tested up to: 11.1
  * Author: Techbysh
@@ -23,11 +22,16 @@ defined( 'ABSPATH' ) || exit;
 define( 'WACDMG_PLUGIN_FILE', __FILE__ );
 define( 'WACDMG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WACDMG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'WACDMG_PLUGIN_VERSION', '2.1.1' );
+define( 'WACDMG_PLUGIN_VERSION', '2.2.0' );
 define( 'WACDMG_API_NAMESPACE', 'wacdmg/v1' );
 
 // Core classes.
 require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-admin.php';
+require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-product-context.php';
+require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-writing-preferences.php';
+require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-template-variables.php';
+require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-prompt-builder.php';
+require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-content-insights.php';
 require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-admin-api.php';
 require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-seo.php';
 require_once WACDMG_PLUGIN_DIR . 'includes/class-wacdmg-image-ai.php';
@@ -70,4 +74,5 @@ add_action( 'plugins_loaded', function() {
     new WACDMG_Admin_API();
     new WACDMG_Admin();
     new WACDMG_Field_UI();
+    WACDMG_Content_Insights::init();
 } );

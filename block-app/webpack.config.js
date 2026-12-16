@@ -2,8 +2,29 @@ const path = require('path');
 
 module.exports = (env, argv) => {
     const isProduction = argv.mode === 'production';
+    let minimizer = [];
+    if (isProduction) {
+        let MinimizerPlugin = null;
+        try {
+            // Bundled with webpack 5.10x+ (replaces terser-webpack-plugin).
+            MinimizerPlugin = require('minimizer-webpack-plugin');
+        } catch (e) {
+            MinimizerPlugin = require('terser-webpack-plugin');
+        }
+        minimizer = [
+            new MinimizerPlugin({
+                // Third-party license notices go to block-enhancer.js.LICENSE.txt (shipped).
+                extractComments: true,
+                minimizerOptions: {
+                    // Keep "translators:" comments so make-pot can pass them to translators.
+                    format: { comments: /translators:/i },
+                },
+            }),
+        ];
+    }
 
     return {
+        optimization: { minimizer },
         entry: './src/index.jsx',
         output: {
             path: path.resolve(__dirname, '../assets/js'),

@@ -50,9 +50,21 @@
             return checked ? checked.value : '';
         }
 
-        function detailFor(reason) {
-            var wrap = reason ? modal.querySelector('[data-wacdmg-df-detail="' + cssEscape(reason) + '"]') : null;
-            return wrap ? wrap.querySelector('input, textarea') : null;
+        function detailWrap(reason) {
+            return reason ? modal.querySelector('[data-wacdmg-df-detail="' + cssEscape(reason) + '"]') : null;
+        }
+
+        // Value of a field inside the selected reason's follow-up area ('details' or 'competitor').
+        function fieldValue(reason, role, max) {
+            var wrap = detailWrap(reason);
+            var field = wrap ? wrap.querySelector('[data-wacdmg-df-role="' + role + '"]') : null;
+            return field ? String(field.value || '').slice(0, max) : '';
+        }
+
+        function followUp(reason) {
+            var wrap = detailWrap(reason);
+            var checked = wrap ? wrap.querySelector('.wacdmg-df-followup input[type="radio"]:checked') : null;
+            return checked ? checked.value : '';
         }
 
         function showDetail(reason) {
@@ -124,8 +136,6 @@
             spinner.classList.add('is-active');
             statusText.textContent = (config.i18n && config.i18n.deactivating) || 'Deactivating...';
 
-            var detail = detailFor(reason);
-            var details = detail ? String(detail.value || '').slice(0, maxLength) : '';
 
             // Whatever happens, deactivate within the timeout.
             window.setTimeout(goToDeactivation, timeout);
@@ -138,7 +148,9 @@
                     action: config.action,
                     nonce: config.nonce,
                     reason: reason,
-                    details: details,
+                    follow_up: followUp(reason),
+                    competitor: fieldValue(reason, 'competitor', 100),
+                    details: fieldValue(reason, 'details', maxLength),
                     consent: consent && consent.checked ? '1' : '0'
                 }
             }).always(goToDeactivation);

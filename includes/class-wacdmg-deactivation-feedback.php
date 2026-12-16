@@ -74,14 +74,15 @@ class WACDMG_Deactivation_Feedback {
     /**
      * Allowed reasons and their labels.
      *
-     * Each detail key is 'none', 'input' (single line) or 'textarea'.
+     * The reason IDs are what the receiving script accepts; keep them stable. Each detail key is
+     * 'none', 'input' (single line) or 'textarea'.
      *
      * @return array<string, array{label: string, detail: string, placeholder: string}>
      */
     private static function get_reasons() {
         return array(
             'no_longer_needed' => array(
-                'label'       => __( 'I no longer need the plugin', 'wacdmg-ai-content-assistant' ),
+                'label'       => __( 'I no longer need it', 'wacdmg-ai-content-assistant' ),
                 'detail'      => 'none',
                 'placeholder' => '',
             ),
@@ -90,36 +91,142 @@ class WACDMG_Deactivation_Feedback {
                 'detail'      => 'input',
                 'placeholder' => __( 'Which plugin? (optional)', 'wacdmg-ai-content-assistant' ),
             ),
-            'not_working'      => array(
-                'label'       => __( "The plugin didn't work as expected", 'wacdmg-ai-content-assistant' ),
+            'missing_feature'  => array(
+                'label'       => __( 'A feature I need is missing', 'wacdmg-ai-content-assistant' ),
                 'detail'      => 'textarea',
-                'placeholder' => __( 'What went wrong? (optional)', 'wacdmg-ai-content-assistant' ),
+                'placeholder' => __( 'Anything else we should know? (optional)', 'wacdmg-ai-content-assistant' ),
+            ),
+            'not_working'      => array(
+                'label'       => __( 'I had a technical problem', 'wacdmg-ai-content-assistant' ),
+                'detail'      => 'textarea',
+                'placeholder' => __( 'What happened? (optional)', 'wacdmg-ai-content-assistant' ),
             ),
             'broke_site'       => array(
                 'label'       => __( 'It broke my site or conflicts with another plugin', 'wacdmg-ai-content-assistant' ),
                 'detail'      => 'textarea',
                 'placeholder' => __( 'Which plugin or theme conflicts, or what broke? (optional)', 'wacdmg-ai-content-assistant' ),
             ),
-            'missing_feature'  => array(
-                'label'       => __( "It's missing a feature I need", 'wacdmg-ai-content-assistant' ),
-                'detail'      => 'textarea',
-                'placeholder' => __( 'Which feature do you need? (optional)', 'wacdmg-ai-content-assistant' ),
-            ),
             'too_complicated'  => array(
-                'label'       => __( "It's too complicated to use", 'wacdmg-ai-content-assistant' ),
+                'label'       => __( 'It was too complicated to use', 'wacdmg-ai-content-assistant' ),
                 'detail'      => 'textarea',
                 'placeholder' => __( 'What was confusing? (optional)', 'wacdmg-ai-content-assistant' ),
             ),
             'temporary'        => array(
-                'label'       => __( "It's a temporary deactivation, I'm just debugging", 'wacdmg-ai-content-assistant' ),
+                'label'       => __( "It's temporary, I'm troubleshooting", 'wacdmg-ai-content-assistant' ),
                 'detail'      => 'none',
                 'placeholder' => '',
             ),
             'other'            => array(
                 'label'       => __( 'Other', 'wacdmg-ai-content-assistant' ),
                 'detail'      => 'textarea',
-                'placeholder' => __( 'Please tell us more (optional)', 'wacdmg-ai-content-assistant' ),
+                'placeholder' => __( 'Tell us more (optional)', 'wacdmg-ai-content-assistant' ),
             ),
+        );
+    }
+
+    /**
+     * Structured follow-up choices for some reasons: question => code => label.
+     *
+     * Only the code is sent (inside the details text), so the receiver needs no new columns.
+     *
+     * @return array<string, array{question: string, choices: array<string, string>}>
+     */
+    private static function get_followups() {
+        return array(
+            'better_plugin'   => array(
+                'question' => __( 'What was better about it?', 'wacdmg-ai-content-assistant' ),
+                'choices'  => array(
+                    'easier_to_use'     => __( 'Easier to use', 'wacdmg-ai-content-assistant' ),
+                    'better_results'    => __( 'Better AI results', 'wacdmg-ai-content-assistant' ),
+                    'no_api_key'        => __( 'No API key required', 'wacdmg-ai-content-assistant' ),
+                    'better_free_usage' => __( 'Better free usage', 'wacdmg-ai-content-assistant' ),
+                    'better_bulk'       => __( 'Better bulk generation', 'wacdmg-ai-content-assistant' ),
+                    'better_languages'  => __( 'Better language support', 'wacdmg-ai-content-assistant' ),
+                    'more_features'     => __( 'More features', 'wacdmg-ai-content-assistant' ),
+                    'other'             => __( 'Other', 'wacdmg-ai-content-assistant' ),
+                ),
+            ),
+            'missing_feature' => array(
+                'question' => __( 'Which kind of feature?', 'wacdmg-ai-content-assistant' ),
+                'choices'  => array(
+                    'bulk'          => __( 'Bulk generation capabilities', 'wacdmg-ai-content-assistant' ),
+                    'providers'     => __( 'Additional AI providers', 'wacdmg-ai-content-assistant' ),
+                    'languages'     => __( 'Language support', 'wacdmg-ai-content-assistant' ),
+                    'seo'           => __( 'SEO functionality', 'wacdmg-ai-content-assistant' ),
+                    'images'        => __( 'Image generation', 'wacdmg-ai-content-assistant' ),
+                    'customization' => __( 'Product customization', 'wacdmg-ai-content-assistant' ),
+                    'editors'       => __( 'Editor integration', 'wacdmg-ai-content-assistant' ),
+                    'automation'    => __( 'Automation', 'wacdmg-ai-content-assistant' ),
+                    'other'         => __( 'Other', 'wacdmg-ai-content-assistant' ),
+                ),
+            ),
+            'not_working'     => array(
+                'question' => __( 'What went wrong?', 'wacdmg-ai-content-assistant' ),
+                'choices'  => array(
+                    'connection'    => __( 'Connection or setup', 'wacdmg-ai-content-assistant' ),
+                    'generation'    => __( 'Generation failed', 'wacdmg-ai-content-assistant' ),
+                    'output'        => __( 'Incorrect AI output', 'wacdmg-ai-content-assistant' ),
+                    'slow'          => __( 'Slow performance', 'wacdmg-ai-content-assistant' ),
+                    'editor_compat' => __( 'Editor compatibility', 'wacdmg-ai-content-assistant' ),
+                    'other'         => __( 'Other', 'wacdmg-ai-content-assistant' ),
+                ),
+            ),
+        );
+    }
+
+    /**
+     * Validate a submission and build the form fields sent to the endpoint.
+     *
+     * The structured follow-up and the competitor name are folded into the existing "details"
+     * field ("Follow-up: code | Plugin: name | Note: text"), so the receiver and the sheet keep
+     * their columns. Unknown reasons become "other"; unknown follow-up codes are dropped.
+     *
+     * @param array $input   Raw fields: reason, follow_up, competitor, details (already unslashed).
+     * @param bool  $consent Whether the admin opted in to sharing the site URL and admin email.
+     * @return array
+     */
+    public static function build_payload( $input, $consent ) {
+        $reasons = self::get_reasons();
+        $reason  = isset( $input['reason'] ) ? sanitize_key( (string) $input['reason'] ) : '';
+        if ( ! isset( $reasons[ $reason ] ) ) {
+            $reason = 'other';
+        }
+
+        $parts     = array();
+        $followups = self::get_followups();
+        $follow_up = isset( $input['follow_up'] ) ? sanitize_key( (string) $input['follow_up'] ) : '';
+        if ( '' !== $follow_up && isset( $followups[ $reason ]['choices'][ $follow_up ] ) ) {
+            $parts[] = 'Follow-up: ' . $follow_up;
+        }
+        if ( 'better_plugin' === $reason && isset( $input['competitor'] ) ) {
+            $competitor = trim( sanitize_text_field( (string) $input['competitor'] ) );
+            $competitor = function_exists( 'mb_substr' ) ? mb_substr( $competitor, 0, 100 ) : substr( $competitor, 0, 100 );
+            if ( '' !== $competitor ) {
+                $parts[] = 'Plugin: ' . $competitor;
+            }
+        }
+        $note = isset( $input['details'] ) ? trim( sanitize_textarea_field( (string) $input['details'] ) ) : '';
+        if ( '' !== $note ) {
+            $parts[] = ( $parts ? 'Note: ' : '' ) . $note;
+        }
+        $details = implode( ' | ', $parts );
+        $details = trim( function_exists( 'mb_substr' ) ? mb_substr( $details, 0, self::DETAILS_MAX_LENGTH ) : substr( $details, 0, self::DETAILS_MAX_LENGTH ) );
+
+        $theme = wp_get_theme();
+
+        return array(
+            'token'          => self::get_token(),
+            'plugin'         => self::get_slug(),
+            'plugin_version' => self::get_version(),
+            'reason'         => $reason,
+            'details'        => $details,
+            'wp_version'     => get_bloginfo( 'version' ),
+            'php_version'    => PHP_VERSION,
+            'locale'         => get_locale(),
+            'multisite'      => is_multisite() ? 'yes' : 'no',
+            'active_theme'   => $theme ? (string) $theme->get( 'Name' ) : '',
+            'site_url'       => $consent ? home_url() : '',
+            'admin_email'    => $consent ? (string) get_option( 'admin_email' ) : '',
         );
     }
 
@@ -286,20 +393,25 @@ class WACDMG_Deactivation_Feedback {
             return;
         }
 
-        $title = sprintf(
-            /* translators: %s: plugin name */
-            __( 'Quick feedback - why are you deactivating %s?', 'wacdmg-ai-content-assistant' ),
-            self::get_plugin_name()
-        );
+        $followups = self::get_followups();
         ?>
         <div id="wacdmg-df-modal" class="wacdmg-df-modal" hidden>
             <div class="wacdmg-df-backdrop" data-wacdmg-df-close="1"></div>
             <div class="wacdmg-df-dialog" role="dialog" aria-modal="true" aria-labelledby="wacdmg-df-title" aria-describedby="wacdmg-df-subtitle">
                 <div class="wacdmg-df-header">
-                    <span class="wacdmg-df-icon dashicons dashicons-feedback" aria-hidden="true"></span>
                     <div class="wacdmg-df-heading">
-                        <h2 id="wacdmg-df-title" class="wacdmg-df-title"><?php echo esc_html( $title ); ?></h2>
-                        <p id="wacdmg-df-subtitle" class="wacdmg-df-subtitle"><?php esc_html_e( 'Your answer helps us improve. It takes 5 seconds.', 'wacdmg-ai-content-assistant' ); ?></p>
+                        <h2 id="wacdmg-df-title" class="wacdmg-df-title"><?php esc_html_e( "Could you tell us why you're leaving?", 'wacdmg-ai-content-assistant' ); ?></h2>
+                        <p id="wacdmg-df-subtitle" class="wacdmg-df-subtitle">
+                            <?php
+                            echo esc_html(
+                                sprintf(
+                                    /* translators: %s: plugin name */
+                                    __( 'Optional feedback about %s. Choose a reason, or skip.', 'wacdmg-ai-content-assistant' ),
+                                    self::get_plugin_name()
+                                )
+                            );
+                            ?>
+                        </p>
                     </div>
                     <button type="button" class="wacdmg-df-close" data-wacdmg-df-close="1" aria-label="<?php esc_attr_e( 'Close and keep the plugin active', 'wacdmg-ai-content-assistant' ); ?>">
                         <span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
@@ -317,17 +429,33 @@ class WACDMG_Deactivation_Feedback {
                                         <input type="radio" id="<?php echo esc_attr( $input_id ); ?>" name="wacdmg_df_reason" value="<?php echo esc_attr( $value ); ?>" />
                                         <span><?php echo esc_html( $reason['label'] ); ?></span>
                                     </label>
-                                    <?php if ( 'none' !== $reason['detail'] ) : ?>
-                                        <?php $detail_id = 'wacdmg-df-detail-' . $value; ?>
+                                    <?php if ( 'none' !== $reason['detail'] || isset( $followups[ $value ] ) ) : ?>
                                         <div class="wacdmg-df-detail" data-wacdmg-df-detail="<?php echo esc_attr( $value ); ?>" hidden>
-                                            <label for="<?php echo esc_attr( $detail_id ); ?>" class="wacdmg-df-detail-label"><?php echo esc_html( $reason['placeholder'] ); ?></label>
-                                            <?php if ( 'input' === $reason['detail'] ) : ?>
-                                                <input type="text" id="<?php echo esc_attr( $detail_id ); ?>" class="wacdmg-df-field" maxlength="<?php echo esc_attr( self::DETAILS_MAX_LENGTH ); ?>" placeholder="<?php esc_attr_e( 'Plugin name', 'wacdmg-ai-content-assistant' ); ?>" />
-                                            <?php else : ?>
-                                                <textarea id="<?php echo esc_attr( $detail_id ); ?>" class="wacdmg-df-field" rows="3" maxlength="<?php echo esc_attr( self::DETAILS_MAX_LENGTH ); ?>" placeholder="<?php esc_attr_e( 'Type your answer here…', 'wacdmg-ai-content-assistant' ); ?>"></textarea>
+                                            <?php if ( isset( $followups[ $value ] ) ) : ?>
+                                                <fieldset class="wacdmg-df-followup">
+                                                    <legend><?php echo esc_html( $followups[ $value ]['question'] ); ?></legend>
+                                                    <div class="wacdmg-df-chips">
+                                                        <?php foreach ( $followups[ $value ]['choices'] as $code => $choice ) : ?>
+                                                            <?php $choice_id = 'wacdmg-df-fu-' . $value . '-' . $code; ?>
+                                                            <label for="<?php echo esc_attr( $choice_id ); ?>" class="wacdmg-df-chip">
+                                                                <input type="radio" id="<?php echo esc_attr( $choice_id ); ?>" name="<?php echo esc_attr( 'wacdmg_df_followup_' . $value ); ?>" value="<?php echo esc_attr( $code ); ?>" />
+                                                                <span><?php echo esc_html( $choice ); ?></span>
+                                                            </label>
+                                                        <?php endforeach; ?>
+                                                    </div>
+                                                </fieldset>
                                             <?php endif; ?>
-                                            <?php $max_label = number_format_i18n( self::DETAILS_MAX_LENGTH ); ?>
-                                            <span class="wacdmg-df-count" data-max="<?php echo esc_attr( $max_label ); ?>" aria-hidden="true">0 / <?php echo esc_html( $max_label ); ?></span>
+                                            <?php if ( 'none' !== $reason['detail'] ) : ?>
+                                                <?php $detail_id = 'wacdmg-df-detail-' . $value; ?>
+                                                <label for="<?php echo esc_attr( $detail_id ); ?>" class="wacdmg-df-detail-label"><?php echo esc_html( $reason['placeholder'] ); ?></label>
+                                                <?php if ( 'input' === $reason['detail'] ) : ?>
+                                                    <input type="text" id="<?php echo esc_attr( $detail_id ); ?>" class="wacdmg-df-field" data-wacdmg-df-role="competitor" maxlength="100" autocomplete="off" />
+                                                <?php else : ?>
+                                                    <textarea id="<?php echo esc_attr( $detail_id ); ?>" class="wacdmg-df-field" data-wacdmg-df-role="details" rows="3" maxlength="<?php echo esc_attr( self::DETAILS_MAX_LENGTH ); ?>"></textarea>
+                                                    <?php $max_label = number_format_i18n( self::DETAILS_MAX_LENGTH ); ?>
+                                                    <span class="wacdmg-df-count" data-max="<?php echo esc_attr( $max_label ); ?>" aria-hidden="true">0 / <?php echo esc_html( $max_label ); ?></span>
+                                                <?php endif; ?>
+                                            <?php endif; ?>
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -337,9 +465,12 @@ class WACDMG_Deactivation_Feedback {
                         <div class="wacdmg-df-consent">
                             <label for="wacdmg-df-consent">
                                 <input type="checkbox" id="wacdmg-df-consent" name="wacdmg_df_consent" value="1" />
-                                <span><?php esc_html_e( 'Share my site URL and admin email so you can contact me about this issue.', 'wacdmg-ai-content-assistant' ); ?></span>
+                                <span><?php esc_html_e( 'You may contact me about this: include my site address and admin email.', 'wacdmg-ai-content-assistant' ); ?></span>
                             </label>
                         </div>
+                        <p class="wacdmg-df-privacy">
+                            <?php esc_html_e( 'Sent only if you click Submit & Deactivate: your answer, the plugin, WordPress and PHP versions, site language and theme name. Your site address and email are sent only if you tick the box above.', 'wacdmg-ai-content-assistant' ); ?>
+                        </p>
                     </div>
 
                     <div class="wacdmg-df-footer">
@@ -375,32 +506,17 @@ class WACDMG_Deactivation_Feedback {
             wp_send_json_success();
         }
 
-        $reasons = self::get_reasons();
-        $reason  = isset( $_POST['reason'] ) ? sanitize_key( wp_unslash( $_POST['reason'] ) ) : '';
-        if ( ! isset( $reasons[ $reason ] ) ) {
-            $reason = 'other';
-        }
-
-        $details = isset( $_POST['details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['details'] ) ) : '';
-        $details = trim( function_exists( 'mb_substr' ) ? mb_substr( $details, 0, self::DETAILS_MAX_LENGTH ) : substr( $details, 0, self::DETAILS_MAX_LENGTH ) );
-
         $consent = isset( $_POST['consent'] ) && in_array( wp_unslash( $_POST['consent'] ), array( '1', 'true', 'yes' ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared against a fixed list.
 
-        $theme = wp_get_theme();
-
-        $payload = array(
-            'token'          => self::get_token(),
-            'plugin'         => self::get_slug(),
-            'plugin_version' => self::get_version(),
-            'reason'         => $reason,
-            'details'        => $details,
-            'wp_version'     => get_bloginfo( 'version' ),
-            'php_version'    => PHP_VERSION,
-            'locale'         => get_locale(),
-            'multisite'      => is_multisite() ? 'yes' : 'no',
-            'active_theme'   => $theme ? (string) $theme->get( 'Name' ) : '',
-            'site_url'       => $consent ? home_url() : '',
-            'admin_email'    => $consent ? (string) get_option( 'admin_email' ) : '',
+        // Each field is sanitized inside build_payload().
+        $payload = self::build_payload(
+            array(
+                'reason'     => isset( $_POST['reason'] ) ? sanitize_key( wp_unslash( $_POST['reason'] ) ) : '',
+                'follow_up'  => isset( $_POST['follow_up'] ) ? sanitize_key( wp_unslash( $_POST['follow_up'] ) ) : '',
+                'competitor' => isset( $_POST['competitor'] ) ? sanitize_text_field( wp_unslash( $_POST['competitor'] ) ) : '',
+                'details'    => isset( $_POST['details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['details'] ) ) : '',
+            ),
+            $consent
         );
 
         /**

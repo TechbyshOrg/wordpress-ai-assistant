@@ -1,6 +1,6 @@
 import { addFilter } from '@wordpress/hooks';
 import { Fragment, useRef, useState, useEffect } from '@wordpress/element';
-import { select } from '@wordpress/data';
+import { select, dispatch } from '@wordpress/data';
 import { InspectorControls } from '@wordpress/block-editor';
 import {
     PanelBody,
@@ -9,35 +9,25 @@ import {
     SelectControl,
     ToggleControl,
     TextControl,
-    Notice,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { callWpApi } from '../utils/callWpApi';
+import { getToneOptions, getLanguageOptions, getDefaultLanguage, fillTemplateVariables } from '../utils/variables';
+import { errorNotice, PanelNotice, SuggestionBox, useConfirm } from './blockUi';
 import { createGenerationSession, isAbortError } from '../utils/generationRequest';
 import PostPromptGenerator from '../utils/PromptGenerator';
-import { sanitizeAiHtml } from '../utils/sanitizeHtml';
+import { sanitizeAiHtml, htmlToText } from '../utils/sanitizeHtml';
 
-const TONE_OPTIONS = [
-    { label: 'Persuasive', value: 'persuasive' },
-    { label: 'Professional', value: 'professional' },
-    { label: 'Friendly & Casual', value: 'friendly' },
-    { label: 'Luxury & Premium', value: 'luxury' },
-    { label: 'Minimal & Direct', value: 'minimal' },
-    { label: 'Informative', value: 'informative' },
-];
+// Block-level markup (lists, headings, several paragraphs) cannot live inside one paragraph.
+const BLOCK_LEVEL_RE = /<(p|ul|ol|li|h[1-6]|blockquote|table|div|figure|pre|hr)\b/i;
 
-const LANGUAGE_OPTIONS = [
-    { label: 'English', value: 'English' },
-    { label: 'Spanish', value: 'Spanish' },
-    { label: 'French', value: 'French' },
-    { label: 'German', value: 'German' },
-    { label: 'Italian', value: 'Italian' },
-    { label: 'Arabic', value: 'Arabic' },
-    { label: 'Hindi', value: 'Hindi' },
-    { label: 'Japanese', value: 'Japanese' },
-    { label: 'Chinese (Simplified)', value: 'Chinese (Simplified)' },
-    { label: 'Portuguese', value: 'Portuguese' },
-];
+function toBlocks(html) {
+    const blocksApi = window.wp && window.wp.blocks;
+    if (!blocksApi || typeof blocksApi.rawHandler !== 'function') {
+        return [];
+    }
+    return blocksApi.rawHandler({ HTML: html });
+}
 
 let cachedTemplates = null;
 let templatesPromise = null;
@@ -76,7 +66,7 @@ function addCustomAttributes(settings, name) {
             enableWordCount:  { type: 'boolean', default: false },
             wordCount:        { type: 'number', default: 150 },
             tone:             { type: 'string', default: 'persuasive' },
-            language:         { type: 'string', default: 'English' },
+            language:         { type: 'string', default: getDefaultLanguage() },
         },
     };
 }
@@ -84,13 +74,18 @@ function addCustomAttributes(settings, name) {
 // Add custom controls to paragraph block inspector
 function addCustomInspectorControls(BlockEdit) {
     return function(props) {
-        const { attributes, setAttributes, name } = props;
+        const { attributes, setAttributes, name, clientId } = props;
         const previousContentRef = useRef(attributes.content || '');
         const [generating, setGenerating] = useState(false);
+        // Generated text waiting for review; the block is unchanged until Replace or Insert below.
+        const [preview, setPreview] = useState('');
         const [notice, setNotice] = useState({ text: '', status: '' });
         const [templates, setTemplates] = useState([]);
         const [selectedTemplate, setSelectedTemplate] = useState('');
         const genSession = useRef(createGenerationSession()).current;
+        // Paragraph text when the suggestion was requested, to detect edits made while reviewing.
+        const previewBaseRef = useRef(null);
+        const [confirmNode, ask] = useConfirm();
 
         useEffect(() => {
             if (name !== 'core/paragraph') {
@@ -104,7 +99,6 @@ function addCustomInspectorControls(BlockEdit) {
         }
 
         const {
-            generatedContent,
             customPrompt,
             generationType,
             enableWordCount,
@@ -117,8 +111,8 @@ function addCustomInspectorControls(BlockEdit) {
         const handleGenerateContent = async () => {
             if (!generationType) return;
 
-            previousContentRef.current = content || '';
             setGenerating(true);
+            setPreview('');
             setNotice({ text: '', status: '' });
 
             let prompt = '';
@@ -163,18 +157,14 @@ function addCustomInspectorControls(BlockEdit) {
                 }, { signal });
 
                 if (response.success) {
-                    const safeContent = sanitizeAiHtml(response.data.description || response.data.content || '');
-                    setAttributes({
-                        generatedContent: safeContent,
-                        content: safeContent,
-                    });
-                    setNotice({ text: __('Content generated successfully!', 'wacdmg-ai-content-assistant'), status: 'success' });
+                    previewBaseRef.current = content || '';
+                    setPreview(sanitizeAiHtml(response.data.description || response.data.content || ''));
                 } else {
                     setNotice({ text: response.data?.message || __('Error generating content.', 'wacdmg-ai-content-assistant'), status: 'error' });
                 }
             } catch (error) {
                 if (!isAbortError(error)) {
-                    setNotice({ text: error.message || __('Network error. Please check your connection.', 'wacdmg-ai-content-assistant'), status: 'error' });
+                    setNotice(errorNotice(error, __('Generation failed.', 'wacdmg-ai-content-assistant')));
                 }
             } finally {
                 if (genSession.settle(signal)) {
@@ -183,9 +173,55 @@ function addCustomInspectorControls(BlockEdit) {
             }
         };
 
+        // Replace this paragraph. Text with block-level markup becomes proper blocks instead of
+        // being nested inside a <p>. Both paths are undoable with Ctrl+Z.
+        const handleReplace = () => {
+            const html = sanitizeAiHtml(preview);
+            previousContentRef.current = content || '';
+            if (BLOCK_LEVEL_RE.test(html)) {
+                const blocks = toBlocks(html);
+                if (!blocks.length) {
+                    setNotice({ text: __('The text could not be converted to blocks. Nothing was changed.', 'wacdmg-ai-content-assistant'), status: 'error' });
+                    return;
+                }
+                dispatch('core/block-editor').replaceBlocks(clientId, blocks);
+            } else {
+                setAttributes({ content: html });
+            }
+            setPreview('');
+            setNotice({ text: __('Paragraph replaced. Undo with Ctrl+Z.', 'wacdmg-ai-content-assistant'), status: 'success' });
+        };
+
+        const handleInsertBelow = () => {
+            const html = sanitizeAiHtml(preview);
+            const blocks = toBlocks(BLOCK_LEVEL_RE.test(html) ? html : `<p>${html}</p>`);
+            if (!blocks.length) {
+                setNotice({ text: __('The text could not be converted to blocks. Nothing was changed.', 'wacdmg-ai-content-assistant'), status: 'error' });
+                return;
+            }
+            const be = select('core/block-editor');
+            dispatch('core/block-editor').insertBlocks(blocks, be.getBlockIndex(clientId) + 1, be.getBlockRootClientId(clientId) || undefined);
+            setPreview('');
+            setNotice({ text: __('Inserted below this paragraph. Undo with Ctrl+Z.', 'wacdmg-ai-content-assistant'), status: 'success' });
+        };
+
         const handleReusePrevious = () => {
-            if (!window.confirm(__('Replace current content with previous content?', 'wacdmg-ai-content-assistant'))) return;
-            setAttributes({ content: previousContentRef.current });
+            ask(__('Replace the current paragraph with the text it had before the last AI change?', 'wacdmg-ai-content-assistant'), () => {
+                setAttributes({ content: previousContentRef.current });
+            }, { confirmLabel: __('Restore', 'wacdmg-ai-content-assistant') });
+        };
+
+        const hasText = !!String(content || '').replace(/<[^>]*>/g, '').trim();
+        const requestReplace = () => {
+            if (previewBaseRef.current !== null && (content || '') !== previewBaseRef.current) {
+                ask(__('This paragraph was edited after the suggestion was requested. Replace it anyway?', 'wacdmg-ai-content-assistant'), handleReplace, { confirmLabel: __('Replace', 'wacdmg-ai-content-assistant') });
+                return;
+            }
+            if (hasText) {
+                ask(__('Replace the text of this paragraph? You can undo it with Ctrl+Z.', 'wacdmg-ai-content-assistant'), handleReplace, { confirmLabel: __('Replace', 'wacdmg-ai-content-assistant') });
+                return;
+            }
+            handleReplace();
         };
 
         return (
@@ -200,12 +236,12 @@ function addCustomInspectorControls(BlockEdit) {
                             label={__('Generation Type', 'wacdmg-ai-content-assistant')}
                             value={generationType}
                             options={[
-                                { label: 'Select type...', value: '' },
-                                { label: 'Generate from post title', value: 'from_name' },
-                                { label: 'Custom prompt', value: 'custom_prompt' },
-                                { label: 'Blog post outline', value: 'blog_outline' },
-                                { label: 'Improve existing content', value: 'improve_data' },
-                                { label: 'Improve with custom prompt', value: 'improve_with_prompt' },
+                                { label: __('Select type...', 'wacdmg-ai-content-assistant'), value: '' },
+                                { label: __('Generate from post title', 'wacdmg-ai-content-assistant'), value: 'from_name' },
+                                { label: __('Custom prompt', 'wacdmg-ai-content-assistant'), value: 'custom_prompt' },
+                                { label: __('Blog post outline', 'wacdmg-ai-content-assistant'), value: 'blog_outline' },
+                                { label: __('Improve existing content', 'wacdmg-ai-content-assistant'), value: 'improve_data' },
+                                { label: __('Improve with custom prompt', 'wacdmg-ai-content-assistant'), value: 'improve_with_prompt' },
                             ]}
                             onChange={value => setAttributes({ generationType: value })}
                         />
@@ -223,14 +259,14 @@ function addCustomInspectorControls(BlockEdit) {
                         <SelectControl
                             label={__('Tone', 'wacdmg-ai-content-assistant')}
                             value={tone}
-                            options={TONE_OPTIONS}
+                            options={getToneOptions()}
                             onChange={value => setAttributes({ tone: value })}
                         />
 
                         <SelectControl
                             label={__('Language', 'wacdmg-ai-content-assistant')}
                             value={language}
-                            options={LANGUAGE_OPTIONS}
+                            options={getLanguageOptions().some(o => o.value === language) ? getLanguageOptions() : [{ label: language, value: language }, ...getLanguageOptions()]}
                             onChange={value => setAttributes({ language: value })}
                         />
 
@@ -247,11 +283,12 @@ function addCustomInspectorControls(BlockEdit) {
                                     const tpl = templates.find(t => t.id === value);
                                     if (!tpl) return;
                                     const postTitle = select('core/editor').getEditedPostAttribute('title') || '';
-                                    const filled = String(tpl.prompt || '')
-                                        .replace(/\[PRODUCT_NAME\]/gi, postTitle)
-                                        .replace(/\[TITLE\]/gi, postTitle)
-                                        .replace(/\[CONTENT\]/gi, content || '')
-                                        .replace(/\[KEYWORDS\]/gi, '');
+                                    // Only what this block knows is filled in; other variables are removed.
+                                    const filled = fillTemplateVariables(tpl.prompt, {
+                                        title: postTitle,
+                                        description: htmlToText(content || ''),
+                                        language: attributes.language || '',
+                                    });
                                     setAttributes({ generationType: 'custom_prompt', customPrompt: filled });
                                 }}
                             />
@@ -287,6 +324,23 @@ function addCustomInspectorControls(BlockEdit) {
                                     : __('Generate Content', 'wacdmg-ai-content-assistant')}
                             </Button>
 
+                            {preview && !generating && (
+                                <SuggestionBox
+                                    value={preview}
+                                    onChange={setPreview}
+                                    actions={hasText ? [
+                                        { label: __('Add below', 'wacdmg-ai-content-assistant'), primary: true, onClick: handleInsertBelow },
+                                        { label: __('Replace', 'wacdmg-ai-content-assistant'), onClick: requestReplace },
+                                        { label: __('Retry', 'wacdmg-ai-content-assistant'), onClick: handleGenerateContent },
+                                    ] : [
+                                        { label: __('Insert', 'wacdmg-ai-content-assistant'), primary: true, onClick: requestReplace },
+                                        { label: __('Retry', 'wacdmg-ai-content-assistant'), onClick: handleGenerateContent },
+                                    ]}
+                                    onDiscard={() => { setPreview(''); setNotice({ text: '', status: '' }); }}
+                                />
+                            )}
+                            {confirmNode}
+
                             {generating && (
                                 <Button
                                     variant="secondary"
@@ -308,7 +362,8 @@ function addCustomInspectorControls(BlockEdit) {
                                 variant="tertiary"
                                 isSmall
                                 isDestructive
-                                onClick={() => {
+                                onClick={() => ask(__('Clear this paragraph and its AI settings? You can undo it with Ctrl+Z.', 'wacdmg-ai-content-assistant'), () => {
+                                    setPreview('');
                                     setAttributes({
                                         content: '',
                                         generatedContent: '',
@@ -319,19 +374,13 @@ function addCustomInspectorControls(BlockEdit) {
                                     });
                                     previousContentRef.current = '';
                                     setNotice({ text: '', status: '' });
-                                }}
+                                }, { confirmLabel: __('Clear', 'wacdmg-ai-content-assistant'), destructive: true })}
                             >
                                 {__('Reset All', 'wacdmg-ai-content-assistant')}
                             </Button>
                         </div>
 
-                        {notice.text && (
-                            <div style={{ marginTop: '10px' }}>
-                                <Notice status={notice.status === 'success' ? 'success' : 'error'} isDismissible={false}>
-                                    {notice.text}
-                                </Notice>
-                            </div>
-                        )}
+                        <PanelNotice notice={notice} />
                     </PanelBody>
                 </InspectorControls>
 
