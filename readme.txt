@@ -18,9 +18,9 @@ There is no subscription and no Pro version. You pay your AI provider directly, 
 
 = How it works =
 
-1. Add an API key from the AI provider you prefer, then click **Save & Test Connection**.
-2. Open a product, post, page, category, or image and click the AI button for the field you want to fill.
-3. Review the result, edit it if you like, then choose to replace or add it, and save.
+1. Open **AI Assistant → Overview**, choose a provider, paste your API key, and click **Save & test connection**.
+2. Open a product, post, page, category, or image and choose **Write with AI** or the AI button on the field you want to fill.
+3. Review the suggestion, edit it if you like, then insert it, add it below, or replace the existing text, and save.
 
 Results appear in a preview first. Your content, terms, and SEO meta change only when you click an apply button. The one exception is the optional auto SEO meta setting (off by default): when you turn it on, SEO meta is written automatically for newly published items that have none. The plugin never publishes posts on its own.
 
@@ -28,8 +28,10 @@ Results appear in a preview first. Your content, terms, and SEO meta change only
 
 **WooCommerce product content**
 
-* Write a full product description, a short description, and a better product title from the product name.
-* Suggest tags, categories, attributes, and brands, then add them with one click.
+* Write a full product description, a short description, and a better product title.
+* Text is written from the product's own details: name, categories, tags, brand, visible attributes, variation options, weight and dimensions, and the current description, including unsaved changes.
+* The AI is told to use only those facts. Suggestions that mention claims the product details do not support, such as a warranty or free shipping, are flagged for review.
+* Suggest tags, categories, attributes, and brands, then add the ones you want.
 * Write purchase notes, variation descriptions, and product tab text (YIKES Custom Product Tabs).
 * Fill in missing alt text for product gallery images.
 
@@ -37,8 +39,15 @@ Results appear in a preview first. Your content, terms, and SEO meta change only
 
 * Select up to 20 products in **Products → All products** and choose **AI fill empty content**.
 * The plugin finds empty fields (description, short description, tags, categories, SEO meta) and writes suggestions.
-* Every suggestion has a checkbox. Nothing is saved until you click **Apply**.
+* Every suggestion has a checkbox and can be edited. Nothing is saved until you click **Apply selected**.
 * Descriptions you already wrote are kept. A short existing description is expanded from its own text, and it only replaces the original if you tick it.
+* A field that changed while you were reviewing is skipped and reported, not overwritten.
+
+**Content Overview (WooCommerce)**
+
+* See how many products are missing a description, short description, or SEO meta, and how many product images have no alt text.
+* Open the matching products, or send them to Bulk Fill.
+* Counts are calculated only when you ask, without any AI requests.
 
 **SEO titles and meta descriptions**
 
@@ -73,15 +82,21 @@ Results appear in a preview first. Your content, terms, and SEO meta change only
 * Improve your prompt with AI, pick a style preset, size, and quality.
 * Save images to the Media Library or set them as the featured image.
 
+**Writing Preferences**
+
+* Set your tone, output language, description length, audience, store or brand name, brand voice, words to avoid, and extra instructions once.
+* They are used for every generation, and the settings page lists what is sent to your provider.
+
 **Prompt templates**
 
 * 14 built-in templates for product descriptions, FAQs, care instructions, promotional copy, blog outlines, About pages, SEO meta, and image prompts.
-* Create your own templates. Use `[TITLE]`, `[PRODUCT_NAME]`, and `[CONTENT]` to insert the current post or product.
+* Create, search, duplicate, and restore templates. Insert variables such as `{{product_name}}`, `{{categories}}`, `{{attributes}}`, and `{{brand}}`, and preview a template on a sample product without an AI request.
+* Older `[TITLE]`, `[PRODUCT_NAME]`, and `[CONTENT]` placeholders keep working.
 
 **Cost control**
 
 * Set a daily generation limit for the whole site (0 means no limit).
-* See totals by type and by day on the **Usage Log** page.
+* See totals by type and by day on the **Usage Log** page, plus input and output tokens when your provider reports them. Prompts and generated text are not stored.
 
 = Perfect for =
 
@@ -163,7 +178,7 @@ The admin scripts in assets/js/app.js and assets/js/block-enhancer.js are compil
 1. In WordPress, go to **Plugins → Add New Plugin**, search for "AI Product Descriptions & SEO Meta", then click **Install Now** and **Activate**. Or upload the plugin zip under **Plugins → Add New Plugin → Upload Plugin**.
 2. Open **AI Assistant → Overview** in the admin menu. Until a provider is connected, the Overview shows a short setup: choose a provider, paste your API key (the link next to the field opens the provider's key page), and choose a model. You can skip the setup and come back to it later.
 3. Click **Save & test connection**. The plugin sends one short test request to your provider and saves the provider, model, and key only if the test succeeds. If the test fails, the error says why (for example an invalid key, no credit, or a retired model) and your previous settings stay as they were.
-4. Optional: under **AI Assistant → Settings**, set your default tone and output language (**Writing Preferences**), the image provider (**Image Generation**), your SEO plugin and auto SEO meta (**SEO Integration**), and a daily limit (**Usage & Limits**), then click **Save changes**.
+4. Optional: under **AI Assistant → Settings**, set your tone, language, brand voice, and other defaults (**Writing Preferences**), the image provider (**Image Generation**), your SEO plugin and auto SEO meta (**SEO Integration**), and a daily limit (**Usage & Limits**), then click **Save changes**.
 5. Open any product, post, page, or image and choose **Write with AI**.
 
 WooCommerce is optional. Product features appear only when WooCommerce is active.
@@ -244,13 +259,14 @@ The plugin waits up to 2 minutes for a text answer. Models that reason before an
 
 == Screenshots ==
 
-1. AI Provider settings: choose OpenAI, Gemini, Claude, Mistral, Groq, or OpenRouter, add your API key, and test the connection.
-2. Image Generation settings: choose the image provider, model, default size, and quality.
-3. SEO Integration settings: write meta to Yoast SEO, Rank Math, AIOSEO, or SEOPress, and turn on auto SEO meta on publish.
-4. Usage & Limits settings: see generation totals and set a daily limit.
-5. AI Image Generator: describe an image, improve the prompt with AI, pick a style, and save it to the Media Library.
-6. Content Templates: reusable AI prompts for product descriptions, blog posts, SEO meta, and images.
-7. Usage Log: track AI generations by type and by day, stored on your own site.
+1. Write with AI in the WooCommerce product editor: a description written from the product's own details, shown for review before anything is inserted.
+2. Bulk Fill: generate missing descriptions, short descriptions, tags, categories, and SEO meta for several products, then review and apply the ones you choose.
+3. SEO suggestions: SEO title, meta description, and focus keyword generated together and saved to your SEO plugin only when you apply them.
+4. Overview: provider connection status, Content Overview counts of products with missing content or alt text, and today's usage.
+5. Guided setup: choose a provider, paste your API key, and pick a model. Settings are saved only after a successful connection test.
+6. Writing Preferences: tone, language, length, audience, brand voice, and words to avoid, used for all generated text.
+7. Prompt templates: insert variables such as {{product_name}} and preview a template on a sample product without an AI request.
+8. Usage Log: generations by type and by day, with input and output tokens when your provider reports them, stored on your own site.
 
 == Changelog ==
 
