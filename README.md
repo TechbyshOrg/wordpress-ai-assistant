@@ -2,7 +2,7 @@
 Contributors: techbysh
 Tags: ai, product description, meta description, alt text, chatgpt
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 2.2.0
 License: GPLv2 or later
@@ -106,7 +106,7 @@ The model list loads live from your provider, so you can pick new models as soon
 
 = Compatibility =
 
-* WordPress 6.0 or later, PHP 7.4 or later. Tested up to WordPress 7.1.
+* WordPress 6.0 or later, PHP 7.4 or later. Tested up to WordPress 7.2, and on PHP 7.4 to 8.6.
 * WooCommerce is optional. Compatible with High-Performance Order Storage (HPOS) and the Cart & Checkout blocks.
 * SEO plugins: Yoast SEO, Rank Math, All in One SEO, SEOPress.
 * Editors and builders: block editor, classic editor, Elementor, ACF, Meta Box.
