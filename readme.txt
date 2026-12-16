@@ -330,7 +330,7 @@ The plugin waits up to 2 minutes for a text answer. Models that reason before an
 == Upgrade Notice ==
 
 = 2.2.0 =
-Contributors can no longer use AI by default; turn on "Allow Contributors to use AI" under Settings → Usage & Limits to restore it. AI results are reviewed before they change content, except the optional auto SEO on publish, which fills empty SEO meta. Settings, keys and templates are kept.
+Contributors lose AI access by default; turn on "Allow Contributors to use AI" in Settings → Usage & Limits to restore it. AI results are reviewed before they change content, except optional auto SEO on publish, which fills empty SEO meta. Settings, keys and templates are kept.
 
 = 2.1.1 =
 Important fixes: image generation works again after OpenAI retired DALL-E 3, alt text is written from the actual image, AI-generated HTML is sanitized, Bulk Fill no longer replaces existing descriptions, and outdated AI models are updated. Review Settings → Image Generation after updating.
